@@ -16,7 +16,8 @@
 </script>
 
 <template>
-    <div class="mx-auto max-w-5xl scroll-mt-16 px-6 pb-4">
+    <div id="proyectos"
+        class="mx-auto max-w-5xl scroll-mt-16 px-6 pb-4">
         <div class="border-t border-border pt-12">
             <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">{{ $t('proyectos.titulo') }}</h2>
             <p class="mt-3 max-w-2xl text-sm text-muted-foreground">{{ $t('proyectos.enunciado') }}</p>

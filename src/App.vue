@@ -9,12 +9,18 @@ import MyToolbar from './components/MyToolbar.vue'
 </script>
 
 <template>
-  <MyToolbar/>
-  <MyPresentation/>
-  <MyProjects/>
-  <MyJourney/>
-  <MyCoursesCertifications/>
-  <MyContactForm/>
+  <header class="sticky top-0 z-50">
+    <MyToolbar/>
+  </header>
+
+  <main>
+    <MyPresentation/>
+    <MyProjects/>
+    <MyJourney/>
+    <MyCoursesCertifications/>
+    <MyContactForm/>
+  </main>
+
   <MyFooter/>
 </template>
 

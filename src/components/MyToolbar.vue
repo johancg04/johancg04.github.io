@@ -10,11 +10,18 @@ function toggleLanguage() {
 }
 
 const labelButtonToolbarCenter = [
-  { key: "nav.proyectos" },
-  { key: "nav.trayectoria" },
-  { key: "nav.cursos" },
-  { key: "nav.contacto" },
+  { key: "nav.proyectos", target: "proyectos" },
+  { key: "nav.trayectoria", target: "trayectoria" },
+  { key: "nav.cursos", target: "cursos" },
+  { key: "nav.contacto", target: "contacto" },
 ];
+
+function scrollToSection(target) {
+  document.getElementById(target)?.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
 
 const isDarkMode = ref(false);
 
@@ -77,6 +84,7 @@ function labelBoton(button) {
           :label="$t(button.key)"
           text plain
           class="rounded-md px-3 py-1.5 font-mono text-xs text-muted-foreground transitions-colors hover:bg-gray-200 hover:text-foreground focus:outline-none focus:ring-0"
+          @click="scrollToSection(button.target)"
           />
       </div>
     </template>

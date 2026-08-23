@@ -32,7 +32,8 @@
 </script>
 
 <template>
-    <div class="mx-auto max-w-5xl scroll-mt-16 px-6 pb-4 mb-15">
+    <div id="contacto"
+        class="mx-auto max-w-5xl scroll-mt-24 px-6 pb-4 mb-15">
         <div class="mb-5">
             <div class="text-2xl font-semibold tracking-tight sm:text-3xl pb-4 border-t border-border pt-12">
                 Contactame

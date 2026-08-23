@@ -24,7 +24,8 @@
 </script>
 
 <template>
-    <div class="mx-auto max-w-5xl scroll-mt-16 px-6 pt-5 pb-5">
+    <div id="trayectoria"
+        class="mx-auto max-w-5xl scroll-mt-16 px-6 pt-5 pb-5">
         <div class="text-2xl font-semibold tracking-tight sm:text-3xl pb-7 border-t border-border pt-12">
             <h2>Trayectoria</h2>
         </div>
