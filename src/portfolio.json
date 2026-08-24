@@ -1,0 +1,34 @@
+{
+  "proyectos": [
+    {
+      "nombre": "SpotGo",
+      "descripcion": {
+        "es": "SpotGo es una solución para optimizar la gestión de estacionamientos...",
+        "en": "SpotGo is a solution to optimize parking management..."
+      },
+      "tecnologias": ["Java", "SpringBoot", "Angular", "TypeScript", "PostgresSql"],
+      "enlace": "https://github.com/axiora-upc"
+    }
+  ],
+  "trayectoria": [
+    {
+      "year": 2023,
+      "title": { "es": "Primeros pasos en programación", "en": "First steps in programming" },
+      "description": { "es": "Fundamentos de Python en la UNI...", "en": "Python fundamentals at UNI..." }
+    }
+  ],
+  "certificaciones": [
+    {
+      "nombre": {
+        "es": "Python - Fundamentos de Programación",
+        "en": "Python - Programming Fundamentals"
+      },
+      "universidad": "Universidad Nacional de Ingenieria",
+      "enlace": "https://drive.google.com/...",
+      "anio": "2023"
+    }
+  ],
+  "redes": [
+    { "name": "GITHUB", "description": "github.com/johancg04", "link": "https://github.com/johancg04", "icon": "pi pi-github" }
+  ]
+}
