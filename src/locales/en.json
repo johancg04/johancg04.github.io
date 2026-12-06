@@ -5,11 +5,18 @@
     "cursos": "Courses & Certifications",
     "contacto": "Contact me"
   },
-  "botones": { "cv": "CV", "oscuro": "Dark", "claro": "Light" },
+  "botones": {
+    "cv": "CV",
+    "oscuro": "Dark",
+    "claro": "Light"
+  },
   "presentacion": {
     "etiqueta": "SOFTWARE ENGINEERING STUDENT",
     "descripcion": "Software Engineering student passionate about software development and continuous learning. I am currently strengthening my skills in Python, Java, C#, JavaScript, Vue, Angular, SQL, MongoDB, and Docker, while working on projects that allow me to apply best practices and continue growing as a developer. I am always open to new challenges, technologies, and learning opportunities. You can contact me at {correo}.",
-    "botonesPresentation": { "descargarCV": "Download CV", "contactame": "Contact me" },
+    "botonesPresentation": {
+      "descargarCV": "Download CV",
+      "contactame": "Contact me"
+    },
     "universidad": "Peruvian University of Applied Sciences",
     "detalles": {
       "certificaciones": "Certifications",
@@ -23,7 +30,9 @@
     "enunciado": "Exercises and prototypes where I apply what I learn.",
     "verRepositorio": "View repository"
   },
-  "trayectoria": { "titulo": "Experience" },
+  "trayectoria": {
+    "titulo": "Experience"
+  },
   "cursos": {
     "titulo": "Courses & Certifications",
     "todas": "All",
@@ -31,6 +40,19 @@
   },
   "contacto": {
     "titulo": "Contact me",
-    "enunciado": "Collaboration, internships or technical questions? Reach out through any of these channels or leave me a message."
+    "enunciado": "Collaboration, internships or technical questions? Reach out through any of these channels or leave me a message.",
+    "formulario": {
+      "titulo": "SEND ME A MESSAGE",
+      "nombre": "Name",
+      "correo": "Email",
+      "mensaje": "Message",
+      "enviar": "Send message",
+      "enviando": "Sending...",
+      "exito": "Message sent! I will get back to you soon.",
+      "error": "The message could not be sent. Try again or email me directly.",
+      "asunto": "Contact from portfolio",
+      "placeholderNombre": "Your name",
+      "placeholderCorreo": "user@gmail.com"
+    }
   }
 }

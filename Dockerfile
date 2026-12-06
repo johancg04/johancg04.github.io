@@ -5,6 +5,8 @@ RUN corepack enable
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
+ARG VITE_FORMSPREE_ENDPOINT
+ENV VITE_FORMSPREE_ENDPOINT=$VITE_FORMSPREE_ENDPOINT
 RUN pnpm build
 
 # --- Etapa 2: servir con nginx ---
