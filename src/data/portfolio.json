@@ -1,0 +1,137 @@
+{
+  "perfil": {
+    "nombre": "Johan Alexis Contreras Granados",
+    "ubicacion": { "es": "Lima, Perú", "en": "Lima, Peru" },
+    "correo": "j.contreras.granados.04@gmail.com"
+  },
+  "proyectos": [
+    {
+      "nombre": "SpotGo",
+      "descripcion": {
+        "es": "SpotGo es una solución diseñada para optimizar la gestión de estacionamientos con alta demanda mediante la organización eficiente de los espacios según el tipo de usuario, reduciendo el tiempo que los conductores emplean en encontrar un lugar disponible y mejorando tanto la experiencia de los usuarios como la eficiencia del personal administrativo.",
+        "en": "SpotGo is a solution designed to optimize the management of high-demand parking lots by efficiently organizing spaces by user type, reducing the time drivers spend finding a spot and improving both the user experience and the efficiency of administrative staff."
+      },
+      "tecnologias": ["Java", "SpringBoot", "Angular", "TypeScript", "PostgresSql"],
+      "enlace": "https://github.com/axiora-upc"
+    },
+    {
+      "nombre": "Mi web",
+      "descripcion": {
+        "es": "Este sitio web presenta mi perfil como estudiante de Ingeniería de Software, donde comparto mi formación académica, habilidades técnicas, proyectos desarrollados y los conocimientos que he adquirido durante mi proceso de aprendizaje.",
+        "en": "This website presents my profile as a Software Engineering student, where I share my academic background, technical skills, projects and the knowledge I have gained throughout my learning process."
+      },
+      "tecnologias": ["JavaScript", "Vue", "TailwindCss", "PrimeVue3"],
+      "enlace": "https://github.com/johancg04/mi-web-vue"
+    }
+  ],
+  "trayectoria": [
+    {
+      "year": 2023,
+      "title": { "es": "Primeros pasos en programación", "en": "First steps in programming" },
+      "description": {
+        "es": "Fundamentos de Python en la UNI y desarrollo web con Python en la PUCP.",
+        "en": "Python fundamentals at UNI and web development with Python at PUCP."
+      }
+    },
+    {
+      "year": 2024,
+      "title": { "es": "Bases del desarrollo web y C++", "en": "Web development basics and C++" },
+      "description": {
+        "es": "HTML, CSS y C++ básico; primeros proyectos personales publicados.",
+        "en": "HTML, CSS and basic C++; first personal projects published."
+      }
+    },
+    {
+      "year": 2025,
+      "title": {
+        "es": "Algoritmos, estructuras de datos y POO",
+        "en": "Algorithms, data structures and OOP"
+      },
+      "description": {
+        "es": "Nivel básico y avanzado en la UNI, POO, web scraping y Coursera (University of Michigan).",
+        "en": "Basic and advanced levels at UNI, OOP, web scraping and Coursera (University of Michigan)."
+      }
+    },
+    {
+      "year": 2026,
+      "title": { "es": "Ingeniería de Software en la UPC", "en": "Software Engineering at UPC" },
+      "description": {
+        "es": "Enfocado en backend, datos y buenas prácticas de ingeniería; abierto a prácticas.",
+        "en": "Focused on backend, data and engineering best practices; open to internships."
+      }
+    }
+  ],
+  "certificaciones": [
+    {
+      "nombre": { "es": "Python - Fundamentos de Programación", "en": "Python - Programming Fundamentals" },
+      "institucion": "Universidad Nacional de Ingeniería",
+      "enlace": "https://drive.google.com/file/d/15eNXdiS7vP4vg1OZBxFegkiiXsaxlm2W/view?usp=sharing",
+      "anio": 2023
+    },
+    {
+      "nombre": { "es": "Algoritmos y estructura de datos avanzado", "en": "Advanced Algorithms and Data Structures" },
+      "institucion": "Universidad Nacional de Ingeniería",
+      "enlace": "https://drive.google.com/file/d/1d7EK-mH89rQIMcWsiH3YiOAdgAR3k8TE/view?usp=sharing",
+      "anio": 2025
+    },
+    {
+      "nombre": { "es": "Algoritmos y estructura de datos básico", "en": "Basic Algorithms and Data Structures" },
+      "institucion": "Universidad Nacional de Ingeniería",
+      "enlace": "https://drive.google.com/file/d/1C4rd3sCCF8ULIT0bdXBLE1XzVH4Ksf9-/view?usp=sharing",
+      "anio": 2025
+    },
+    {
+      "nombre": { "es": "C++ Básico", "en": "Basic C++" },
+      "institucion": "Platzi",
+      "enlace": "https://drive.google.com/file/d/1m__JAOrBuzCTglMYpsjHP3u9WDD4z83Z/view?usp=sharing",
+      "anio": 2024
+    },
+    {
+      "nombre": { "es": "Curso definitivo de HTML y CSS", "en": "Definitive HTML and CSS Course" },
+      "institucion": "Platzi",
+      "enlace": "https://drive.google.com/file/d/1enprx3kEFu1GdHia7jbgtS4KlV9uE83F/view?usp=sharing",
+      "anio": 2024
+    },
+    {
+      "nombre": { "es": "Desarrollo Web con Python", "en": "Web Development with Python" },
+      "institucion": "Pontificia Universidad Católica del Perú",
+      "enlace": "https://drive.google.com/file/d/1mYDyqWqCBN1cfIjxiWycfbNPC_qjays5/view?usp=sharing",
+      "anio": 2023
+    },
+    {
+      "nombre": { "es": "Web Scraping con Python", "en": "Web Scraping with Python" },
+      "institucion": "Pontificia Universidad Católica del Perú",
+      "enlace": "https://drive.google.com/file/d/1e-c1VCjp_Un5CVM-OTIfuc0Z1FtqDBHE/view?usp=sharing",
+      "anio": 2025
+    },
+    {
+      "nombre": {
+        "es": "Fundamentos de programación orientada a objetos",
+        "en": "Object-Oriented Programming Fundamentals"
+      },
+      "institucion": "Universidad Nacional de Ingeniería",
+      "enlace": "https://drive.google.com/drive/u/0/folders/1fgYnsugjmoxAHVYdsEF6ZXSZm0V9M6RP",
+      "anio": 2025
+    },
+    {
+      "nombre": {
+        "es": "Programming for Everybody (Getting Started with Python)",
+        "en": "Programming for Everybody (Getting Started with Python)"
+      },
+      "institucion": "University of Michigan - Coursera",
+      "enlace": "https://drive.google.com/file/d/1K8zAxV8ZgzqGbcZgZyl_rx9uDJPKMd-D/view?usp=sharing",
+      "anio": 2025
+    }
+  ],
+  "redes": [
+    { "name": "GITHUB", "description": "github.com/johancg04", "link": "https://github.com/johancg04", "icon": "pi pi-github" },
+    {
+      "name": "LINKEDIN",
+      "description": "linkedin.com/in/johan-alexis-contreras-granados-abb06b341/",
+      "link": "https://www.linkedin.com/in/johan-alexis-contreras-granados-abb06b341/",
+      "icon": "pi pi-linkedin"
+    },
+    { "name": "INSTAGRAM", "description": "@johancontreras2004", "link": "https://www.instagram.com/johancontreras2004/", "icon": "pi pi-instagram" },
+    { "name": "CORREO", "description": "j.contreras.granados.04@gmail.com", "link": "mailto:j.contreras.granados.04@gmail.com", "icon": "pi pi-envelope" }
+  ]
+}

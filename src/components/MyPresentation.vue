@@ -1,6 +1,13 @@
 <script setup>
-    const name = "Johan Alexis Contreras Granados"
-    const location = 'Lima, Perú'
+    import { computed } from 'vue'
+    import { usePortfolio } from '@/composables/usePortfolio'
+
+    const { perfil, certificaciones } = usePortfolio()
+    const name = computed(() => perfil.value.nombre)
+    const location = computed(() => perfil.value.ubicacion)
+    const totalCertificaciones = computed(() => certificaciones.value.length)
+    const totalInstituciones = computed(() => new Set(certificaciones.value.map(c => c.institucion)).size)
+    const ultimoAnio = computed(() => Math.max(...certificaciones.value.map(c => c.anio)))
     const coursesLabels = [
     "Python",
     "C++",
@@ -24,7 +31,7 @@
             {{ $t('presentacion.etiqueta') }}
         </span>
         <h1 class="leading-tight font-bold text-4xl mt-2 ml-2 tracking-light sm:text-6xl">{{ name }}</h1>
-        <p class="max-w-5xl text-base text-muted-foreground sm:text-lg font-mono ml-2">{{ $t('presentacion.descripcion') }}</p>
+        <p class="max-w-5xl text-base text-muted-foreground sm:text-lg font-mono ml-2">{{ $t('presentacion.descripcion', { correo: perfil.correo }) }}</p>
     </div>
     <div class="mt-3 flex flex-wrap gap-3 ml-2">
         <Button icon="pi pi-download" :label="$t('presentacion.botonesPresentation.descargarCV')" class="border-1 border-green-500 text-white bg-green-500 inline-flex items-center justify-center gap-2 font-medium cursor-pointer font-mono rounded-md h-9 px-4 py-2 text-xs"></Button>
@@ -51,7 +58,7 @@
                 {{ $t('presentacion.detalles.certificaciones') }}
             </span>
             <span class="text-green-500 font-semibold mt-1 text-2xl text-primary">
-                9
+                {{ totalCertificaciones }}
             </span>
         </div>
         <div class="border rounded-md inline-flex flex-col gap-2 px-4 py-4 sm:px-8 sm:py-6 font-mono">
@@ -59,7 +66,7 @@
                 {{ $t('presentacion.detalles.instituciones') }}
             </span>
             <span class="text-green-500 font-semibold mt-1 text-2xl text-primary">
-                4
+                {{ totalInstituciones }}
             </span>
         </div>
         <div class="border rounded-md inline-flex flex-col gap-2 px-4 py-4 sm:px-8 sm:py-6">
@@ -67,7 +74,7 @@
                 {{ $t('presentacion.detalles.ultimoAnio') }}
             </span>
             <span class="text-green-500 font-semibold mt-1 text-2xl text-primary">
-                2026
+                {{ ultimoAnio }}
             </span>
         </div>
         <div class="border rounded-md inline-flex flex-col gap-2 px-4 py-4 sm:px-8 sm:py-6">

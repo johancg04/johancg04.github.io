@@ -1,34 +1,10 @@
 <script setup>
  import { ref } from "vue";
+ import { usePortfolio } from "@/composables/usePortfolio";
 
  const value = ref("");
 
- const profiles = [
-    {
-        name: "GITHUB",
-        description: "github.com/johancg04",
-        link: "https://github.com/johancg04",
-        icon: "pi pi-github"
-    },
-    {
-        name: "LINKEDIN",
-        description: "linkedin.com/in/johan-alexis-contreras-granados-abb06b341/",
-        link: "https://www.linkedin.com/in/johan-alexis-contreras-granados-abb06b341/",
-        icon: "pi pi-linkedin"
-    },
-        {
-        name: "INSTAGRAM",
-        description: "@johancontreras2004",
-        link: "https://www.instagram.com/johancontreras2004/",
-        icon: "pi pi-instagram"
-    },
-        {
-        name: "CORREO",
-        description: "j.contreras.granados.04@gmail.com",
-        link: "mailto:j.contreras.granados.04@gmail.com",
-        icon: "pi pi-envelope"
-    }
- ]
+ const { redes: profiles } = usePortfolio()
 </script>
 
 <template>
@@ -36,13 +12,13 @@
         class="mx-auto max-w-5xl scroll-mt-24 px-6 pb-4 mb-15">
         <div class="mb-5">
             <div class="text-2xl font-semibold tracking-tight sm:text-3xl pb-4 border-t border-border pt-12">
-                Contactame
+                {{ $t('contacto.titulo') }}
             </div>
             <p class="text-sm text-muted-foreground">
-                ¿Colaboración, prácticas o dudas técnicas? Escríbeme por cualquiera de estos canales o déjame un mensaje.
+                {{ $t('contacto.enunciado') }}
             </p>
             <div class="flex flex-wrap justify-center gap-7 mt-5">
-                <a v-for="profile in profiles" :href="profile.link" target="_blank">
+                <a v-for="profile in profiles" :key="profile.name" :href="profile.link" target="_blank">
                     <Card style="width: 25rem; overflow: hidden" class="group flex h-full flex-col rounded-xl border border-border bg-card p-3 transition-all hover:-translate-y-0.5 hover:border-green-500 hover:card-glow">
                         <template #title>
                             <span class="text-lg">{{ profile.name }}</span>

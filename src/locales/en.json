@@ -1,0 +1,36 @@
+{
+  "nav": {
+    "proyectos": "Featured Projects",
+    "trayectoria": "Experience",
+    "cursos": "Courses & Certifications",
+    "contacto": "Contact me"
+  },
+  "botones": { "cv": "CV", "oscuro": "Dark", "claro": "Light" },
+  "presentacion": {
+    "etiqueta": "SOFTWARE ENGINEERING STUDENT",
+    "descripcion": "Software Engineering student passionate about software development and continuous learning. I am currently strengthening my skills in Python, Java, C#, JavaScript, Vue, Angular, SQL, MongoDB, and Docker, while working on projects that allow me to apply best practices and continue growing as a developer. I am always open to new challenges, technologies, and learning opportunities. You can contact me at {correo}.",
+    "botonesPresentation": { "descargarCV": "Download CV", "contactame": "Contact me" },
+    "universidad": "Peruvian University of Applied Sciences",
+    "detalles": {
+      "certificaciones": "Certifications",
+      "instituciones": "Institutions",
+      "ultimoAnio": "Last year",
+      "universidadDetail": "University"
+    }
+  },
+  "proyectos": {
+    "titulo": "Featured Projects",
+    "enunciado": "Exercises and prototypes where I apply what I learn.",
+    "verRepositorio": "View repository"
+  },
+  "trayectoria": { "titulo": "Experience" },
+  "cursos": {
+    "titulo": "Courses & Certifications",
+    "todas": "All",
+    "verCertificado": "View certificate"
+  },
+  "contacto": {
+    "titulo": "Contact me",
+    "enunciado": "Collaboration, internships or technical questions? Reach out through any of these channels or leave me a message."
+  }
+}
