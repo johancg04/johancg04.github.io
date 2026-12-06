@@ -2,7 +2,19 @@
   "perfil": {
     "nombre": "Johan Alexis Contreras Granados",
     "ubicacion": { "es": "Lima, Perú", "en": "Lima, Peru" },
-    "correo": "j.contreras.granados.04@gmail.com"
+    "correo": "j.contreras.granados.04@gmail.com",
+    "habilidades": [
+      "Python",
+      "C++",
+      { "es": "Algoritmos", "en": "Algorithms" },
+      { "es": "POO", "en": "OOP" },
+      "HTML / CSS",
+      "Web Scraping",
+      { "es": "Desarrollo Web", "en": "Web Development" },
+      "Vue / Angular",
+      "SQL / MongoDB",
+      "Docker"
+    ]
   },
   "proyectos": [
     {
