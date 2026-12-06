@@ -10,6 +10,7 @@ const fixture = vi.hoisted(() => ({
     nombre: 'Persona de Prueba',
     correo: 'prueba@example.com',
     ubicacion: { es: 'Ciudad (ES)', en: 'City (EN)' },
+    habilidades: ['Python', { es: 'Algoritmos', en: 'Algorithms' }],
   },
   proyectos: [
     {
@@ -127,6 +128,17 @@ describe('usePortfolio', () => {
       institucion: 'Institución X',
       enlace: 'https://example.com/cert',
     })
+  })
+
+  it('resuelve las habilidades del perfil según el locale', () => {
+    const { i18n, portfolio } = montar('es')
+    expect(portfolio.perfil.value.habilidades).toEqual(['Python', 'Algoritmos'])
+
+    i18n.global.locale.value = 'en'
+    expect(portfolio.perfil.value.habilidades).toEqual(['Python', 'Algorithms'])
+
+    i18n.global.locale.value = 'es'
+    expect(portfolio.perfil.value.habilidades).toEqual(['Python', 'Algoritmos'])
   })
 
   it('devuelve redes tal cual', () => {

@@ -10,18 +10,6 @@ const totalInstituciones = computed(
   () => new Set(certificaciones.value.map((c) => c.institucion)).size,
 )
 const ultimoAnio = computed(() => Math.max(...certificaciones.value.map((c) => c.anio)))
-const coursesLabels = [
-  'Python',
-  'C++',
-  'Algoritmos',
-  'POO',
-  'HTML / CSS',
-  'Web Scraping',
-  'Desarrollo Web',
-  'Vue / Angular',
-  'SQL / MongoDB',
-  'Docker',
-]
 </script>
 
 <template>
@@ -74,8 +62,8 @@ const coursesLabels = [
     </div>
     <div class="mt-2 gap-2 font-mono flex flex-wrap ml-2">
       <div
-        v-for="label in coursesLabels"
-        :key="label"
+        v-for="(label, index) in perfil.habilidades"
+        :key="index"
         class="border inline-flex items-center gap-2 rounded-md px-2.5 py-0.5 text-xs bg-secondary/40 text-foreground/80"
       >
         {{ label }}
