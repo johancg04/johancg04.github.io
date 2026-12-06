@@ -5,11 +5,18 @@
     "cursos": "Cursos y Certificaciones",
     "contacto": "Contáctame"
   },
-  "botones": { "cv": "CV", "oscuro": "Oscuro", "claro": "Claro" },
+  "botones": {
+    "cv": "CV",
+    "oscuro": "Oscuro",
+    "claro": "Claro"
+  },
   "presentacion": {
     "etiqueta": "ESTUDIANTE DE INGENIERÍA DE SOFTWARE",
     "descripcion": "Estudiante de Ingeniería de Software apasionado por el desarrollo de software y el aprendizaje continuo. Actualmente fortaleciendo mis conocimientos en Python, Java, C#, JavaScript, Vue, Angular, SQL, MongoDB y Docker, mientras desarrollo proyectos que me permiten aplicar buenas prácticas y seguir creciendo como desarrollador. Siempre estoy abierto a nuevos retos, tecnologías y oportunidades de aprendizaje. Puedes contactarme en {correo}.",
-    "botonesPresentation": { "descargarCV": "Descargar CV", "contactame": "Contáctame" },
+    "botonesPresentation": {
+      "descargarCV": "Descargar CV",
+      "contactame": "Contáctame"
+    },
     "universidad": "Universidad Peruana de Ciencias Aplicadas",
     "detalles": {
       "certificaciones": "Certificaciones",
@@ -23,7 +30,9 @@
     "enunciado": "Ejercicios y prototipos donde aplico lo aprendido.",
     "verRepositorio": "Ver repositorio"
   },
-  "trayectoria": { "titulo": "Trayectoria" },
+  "trayectoria": {
+    "titulo": "Trayectoria"
+  },
   "cursos": {
     "titulo": "Cursos y Certificaciones",
     "todas": "Todas",
@@ -31,6 +40,19 @@
   },
   "contacto": {
     "titulo": "Contáctame",
-    "enunciado": "¿Colaboración, prácticas o dudas técnicas? Escríbeme por cualquiera de estos canales o déjame un mensaje."
+    "enunciado": "¿Colaboración, prácticas o dudas técnicas? Escríbeme por cualquiera de estos canales o déjame un mensaje.",
+    "formulario": {
+      "titulo": "ENVÍAME UN MENSAJE",
+      "nombre": "Nombre",
+      "correo": "Correo",
+      "mensaje": "Mensaje",
+      "enviar": "Enviar mensaje",
+      "enviando": "Enviando...",
+      "exito": "¡Mensaje enviado! Te responderé pronto.",
+      "error": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por correo.",
+      "asunto": "Contacto desde el portafolio",
+      "placeholderNombre": "Tu nombre",
+      "placeholderCorreo": "usuario@gmail.com"
+    }
   }
 }

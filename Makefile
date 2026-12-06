@@ -3,7 +3,7 @@ IMAGE = mi-web:1.0.0
 ship: rmc rmi image run
 
 image:
-	docker build -t $(IMAGE) .
+	docker build --build-arg VITE_FORMSPREE_ENDPOINT=$(VITE_FORMSPREE_ENDPOINT) -t $(IMAGE) .
 rmi:
 	-docker rmi $(IMAGE)
 run:
