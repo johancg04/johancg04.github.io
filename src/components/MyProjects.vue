@@ -15,7 +15,7 @@ const { proyectos } = usePortfolio()
     <div class="flex flex-wrap justify-center gap-7 mt-5">
       <a
         v-for="proyecto in proyectos"
-        :key="proyecto.nombre"
+        :key="proyecto.enlace"
         :href="proyecto.enlace"
         target="_blank"
         rel="noopener noreferrer"

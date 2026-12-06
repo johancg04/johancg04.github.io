@@ -17,7 +17,11 @@ export function usePortfolio() {
   }))
 
   const proyectos = computed(() =>
-    portfolio.proyectos.map((p) => ({ ...p, descripcion: pick(p.descripcion, lang()) })),
+    portfolio.proyectos.map((p) => ({
+      ...p,
+      nombre: pick(p.nombre, lang()),
+      descripcion: pick(p.descripcion, lang()),
+    })),
   )
 
   const trayectoria = computed(() =>
@@ -32,7 +36,13 @@ export function usePortfolio() {
     portfolio.certificaciones.map((c) => ({ ...c, nombre: pick(c.nombre, lang()) })),
   )
 
-  const redes = portfolio.redes
+  const redes = computed(() =>
+    portfolio.redes.map((r) => ({
+      ...r,
+      name: pick(r.name, lang()),
+      description: pick(r.description, lang()),
+    })),
+  )
 
   return { perfil, proyectos, trayectoria, certificaciones, redes }
 }

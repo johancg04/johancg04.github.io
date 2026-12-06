@@ -51,7 +51,7 @@ async function enviar() {
       <div class="flex flex-wrap justify-center gap-7 mt-5">
         <a
           v-for="profile in profiles"
-          :key="profile.name"
+          :key="profile.link"
           :href="profile.link"
           target="_blank"
           rel="noopener noreferrer"
