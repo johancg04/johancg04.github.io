@@ -1,7 +1,7 @@
 {
   "nav": {
     "proyectos": "Featured Projects",
-    "trayectoria": "Experience",
+    "trayectoria": "Journey",
     "cursos": "Courses & Certifications",
     "contacto": "Contact me"
   },
@@ -17,11 +17,11 @@
       "descargarCV": "Download CV",
       "contactame": "Contact me"
     },
-    "universidad": "Peruvian University of Applied Sciences",
+    "universidad": "Universidad Peruana de Ciencias Aplicadas (UPC)",
     "detalles": {
       "certificaciones": "Certifications",
       "instituciones": "Institutions",
-      "ultimoAnio": "Last year",
+      "ultimoAnio": "Latest year",
       "universidadDetail": "University"
     }
   },
@@ -31,7 +31,7 @@
     "verRepositorio": "View repository"
   },
   "trayectoria": {
-    "titulo": "Experience"
+    "titulo": "Journey"
   },
   "cursos": {
     "titulo": "Courses & Certifications",
@@ -57,6 +57,6 @@
   },
   "meta": {
     "titulo": "Johan.Dev {'|'} Software Engineering Student",
-    "descripcion": "Portfolio of Johan Contreras, Software Engineering student at UPC: projects, experience, courses and certifications."
+    "descripcion": "Portfolio of Johan Contreras, Software Engineering student at UPC: projects, learning journey, courses and certifications."
   }
 }
