@@ -7,6 +7,8 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 ARG VITE_FORMSPREE_ENDPOINT
 ENV VITE_FORMSPREE_ENDPOINT=$VITE_FORMSPREE_ENDPOINT
+ARG VITE_SITE_URL
+ENV VITE_SITE_URL=$VITE_SITE_URL
 RUN pnpm build
 
 # --- Etapa 2: servir con nginx ---
