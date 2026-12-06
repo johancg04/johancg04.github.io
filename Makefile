@@ -1,15 +1,15 @@
-ship: rmc rmi build image run
+IMAGE = mi-web:1.0.0
 
-build:
-	pnpm build
+ship: rmc rmi image run
+
 image:
-	docker build -t mi-web:1.0.0 .
+	docker build -t $(IMAGE) .
 rmi:
-	docker rmi mi-web:1.0.0
+	-docker rmi $(IMAGE)
 run:
-	docker container run --name mi-web -d -p 80:80 mi-web:1.0.0
+	docker container run --name mi-web -d -p 80:80 $(IMAGE)
 rmc:
-	docker container stop mi-web
-	docker container rm mi-web
+	-docker container stop mi-web
+	-docker container rm mi-web
 start:
 	docker start mi-web
