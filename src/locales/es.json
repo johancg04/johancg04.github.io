@@ -54,5 +54,9 @@
       "placeholderNombre": "Tu nombre",
       "placeholderCorreo": "usuario@gmail.com"
     }
+  },
+  "meta": {
+    "titulo": "Johan.Dev | Estudiante de Ingeniería de Software",
+    "descripcion": "Portafolio de Johan Contreras, estudiante de Ingeniería de Software en la UPC: proyectos, trayectoria, cursos y certificaciones."
   }
 }
