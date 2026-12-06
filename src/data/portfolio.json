@@ -63,19 +63,28 @@
   ],
   "certificaciones": [
     {
-      "nombre": { "es": "Python - Fundamentos de Programación", "en": "Python - Programming Fundamentals" },
+      "nombre": {
+        "es": "Python - Fundamentos de Programación",
+        "en": "Python - Programming Fundamentals"
+      },
       "institucion": "Universidad Nacional de Ingeniería",
       "enlace": "https://drive.google.com/file/d/15eNXdiS7vP4vg1OZBxFegkiiXsaxlm2W/view?usp=sharing",
       "anio": 2023
     },
     {
-      "nombre": { "es": "Algoritmos y estructura de datos avanzado", "en": "Advanced Algorithms and Data Structures" },
+      "nombre": {
+        "es": "Algoritmos y estructura de datos avanzado",
+        "en": "Advanced Algorithms and Data Structures"
+      },
       "institucion": "Universidad Nacional de Ingeniería",
       "enlace": "https://drive.google.com/file/d/1d7EK-mH89rQIMcWsiH3YiOAdgAR3k8TE/view?usp=sharing",
       "anio": 2025
     },
     {
-      "nombre": { "es": "Algoritmos y estructura de datos básico", "en": "Basic Algorithms and Data Structures" },
+      "nombre": {
+        "es": "Algoritmos y estructura de datos básico",
+        "en": "Basic Algorithms and Data Structures"
+      },
       "institucion": "Universidad Nacional de Ingeniería",
       "enlace": "https://drive.google.com/file/d/1C4rd3sCCF8ULIT0bdXBLE1XzVH4Ksf9-/view?usp=sharing",
       "anio": 2025
@@ -124,14 +133,29 @@
     }
   ],
   "redes": [
-    { "name": "GITHUB", "description": "github.com/johancg04", "link": "https://github.com/johancg04", "icon": "pi pi-github" },
+    {
+      "name": "GITHUB",
+      "description": "github.com/johancg04",
+      "link": "https://github.com/johancg04",
+      "icon": "pi pi-github"
+    },
     {
       "name": "LINKEDIN",
       "description": "linkedin.com/in/johan-alexis-contreras-granados-abb06b341/",
       "link": "https://www.linkedin.com/in/johan-alexis-contreras-granados-abb06b341/",
       "icon": "pi pi-linkedin"
     },
-    { "name": "INSTAGRAM", "description": "@johancontreras2004", "link": "https://www.instagram.com/johancontreras2004/", "icon": "pi pi-instagram" },
-    { "name": "CORREO", "description": "j.contreras.granados.04@gmail.com", "link": "mailto:j.contreras.granados.04@gmail.com", "icon": "pi pi-envelope" }
+    {
+      "name": "INSTAGRAM",
+      "description": "@johancontreras2004",
+      "link": "https://www.instagram.com/johancontreras2004/",
+      "icon": "pi pi-instagram"
+    },
+    {
+      "name": "CORREO",
+      "description": "j.contreras.granados.04@gmail.com",
+      "link": "mailto:j.contreras.granados.04@gmail.com",
+      "icon": "pi pi-envelope"
+    }
   ]
 }
