@@ -1,5 +1,15 @@
+# --- Etapa 1: build ---
+FROM node:22-alpine AS build
+WORKDIR /app
+RUN corepack enable
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+COPY . .
+RUN pnpm build
+
+# --- Etapa 2: servir con nginx ---
 FROM nginx:1.30.4-alpine3.24
-COPY dist/ /usr/share/nginx/html
-RUN find /usr/share/nginx/html -type d -exec chmod 755 {} \;
-RUN find /usr/share/nginx/html -type f -exec chmod 644 {} \;
+COPY --from=build /app/dist /usr/share/nginx/html
+RUN find /usr/share/nginx/html -type d -exec chmod 755 {} \; \
+ && find /usr/share/nginx/html -type f -exec chmod 644 {} \;
 EXPOSE 80
