@@ -52,7 +52,7 @@
       "error": "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por correo.",
       "asunto": "Contacto desde el portafolio",
       "placeholderNombre": "Tu nombre",
-      "placeholderCorreo": "usuario@gmail.com"
+      "placeholderCorreo": "usuario{'@'}gmail.com"
     }
   },
   "meta": {

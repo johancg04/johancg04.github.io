@@ -52,7 +52,7 @@
       "error": "The message could not be sent. Try again or email me directly.",
       "asunto": "Contact from portfolio",
       "placeholderNombre": "Your name",
-      "placeholderCorreo": "user@gmail.com"
+      "placeholderCorreo": "user{'@'}gmail.com"
     }
   },
   "meta": {
