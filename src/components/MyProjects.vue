@@ -18,6 +18,7 @@ const { proyectos } = usePortfolio()
         :key="proyecto.nombre"
         :href="proyecto.enlace"
         target="_blank"
+        rel="noopener noreferrer"
       >
         <Card
           style="width: 25rem; overflow: hidden"

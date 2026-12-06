@@ -6,6 +6,9 @@ import MyJourney from './components/MyJourney.vue'
 import MyPresentation from './components/MyPresentation.vue'
 import MyProjects from './components/MyProjects.vue'
 import MyToolbar from './components/MyToolbar.vue'
+import { useSeo } from './composables/useSeo'
+
+useSeo()
 </script>
 
 <template>

@@ -29,7 +29,7 @@ const coursesLabels = [
     <div>
       <img
         src="../assets/images/banner.png"
-        alt="Profile Image"
+        alt="Johan.Dev"
         class="w-75 h-48 mx-auto mb-4 ml-2 mt-3"
       />
       <span class="text-green-500 font-mono text-xs text-primary tracking-[0.3em] flex ml-2">

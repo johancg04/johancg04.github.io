@@ -49,7 +49,13 @@ async function enviar() {
         {{ $t('contacto.enunciado') }}
       </p>
       <div class="flex flex-wrap justify-center gap-7 mt-5">
-        <a v-for="profile in profiles" :key="profile.name" :href="profile.link" target="_blank">
+        <a
+          v-for="profile in profiles"
+          :key="profile.name"
+          :href="profile.link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <Card
             style="width: 25rem; overflow: hidden"
             class="group flex h-full flex-col rounded-xl border border-border bg-card p-3 transition-all hover:-translate-y-0.5 hover:border-green-500 hover:card-glow"

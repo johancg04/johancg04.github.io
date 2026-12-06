@@ -52,6 +52,7 @@ const certificacionesFiltradas = computed(() =>
         :key="certification.enlace"
         :href="certification.enlace"
         target="_blank"
+        rel="noopener noreferrer"
       >
         <Card
           style="width: 25rem; overflow: hidden"
