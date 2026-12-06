@@ -26,9 +26,6 @@ function scrollToSection(target) {
 const isDarkMode = ref(false)
 
 function applyTheme(dark) {
-  const link = document.getElementById('theme-link')
-  if (!link) return
-  link.href = dark ? '/themes/lara-dark-blue/theme.css' : '/themes/lara-light-blue/theme.css'
   document.documentElement.classList.toggle('dark', dark)
 }
 
