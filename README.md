@@ -23,15 +23,15 @@ y cuenta con **modo claro y oscuro**, ambos conmutables desde la barra de navega
 
 ### Stack tecnológico
 
-| Herramienta | Uso |
-|-------------|-----|
-| [Vue 3](https://vuejs.org/) | Framework de UI (Composition API, `<script setup>`) |
-| [Vite](https://vite.dev/) | Bundler y servidor de desarrollo |
-| [PrimeVue 3](https://primevue.org/) | Librería de componentes (tema Lara) |
-| [PrimeIcons](https://primevue.org/icons/) | Iconografía |
-| [Tailwind CSS 4](https://tailwindcss.com/) | Estilos utilitarios |
-| [vue-i18n](https://vue-i18n.intlify.dev/) | Internacionalización ES / EN |
-| [Font Awesome](https://fontawesome.com/) | Iconos adicionales |
+| Herramienta                                | Uso                                                 |
+| ------------------------------------------ | --------------------------------------------------- |
+| [Vue 3](https://vuejs.org/)                | Framework de UI (Composition API, `<script setup>`) |
+| [Vite](https://vite.dev/)                  | Bundler y servidor de desarrollo                    |
+| [PrimeVue 3](https://primevue.org/)        | Librería de componentes (tema Lara)                 |
+| [PrimeIcons](https://primevue.org/icons/)  | Iconografía                                         |
+| [Tailwind CSS 4](https://tailwindcss.com/) | Estilos utilitarios                                 |
+| [vue-i18n](https://vue-i18n.intlify.dev/)  | Internacionalización ES / EN                        |
+| [Font Awesome](https://fontawesome.com/)   | Iconos adicionales                                  |
 
 ### Estructura del proyecto
 
@@ -112,15 +112,15 @@ supports **light and dark mode**, both toggled from the navigation bar.
 
 ### Tech stack
 
-| Tool | Purpose |
-|------|---------|
-| [Vue 3](https://vuejs.org/) | UI framework (Composition API, `<script setup>`) |
-| [Vite](https://vite.dev/) | Bundler and dev server |
-| [PrimeVue 3](https://primevue.org/) | Component library (Lara theme) |
-| [PrimeIcons](https://primevue.org/icons/) | Iconography |
-| [Tailwind CSS 4](https://tailwindcss.com/) | Utility-first styling |
-| [vue-i18n](https://vue-i18n.intlify.dev/) | ES / EN internationalization |
-| [Font Awesome](https://fontawesome.com/) | Additional icons |
+| Tool                                       | Purpose                                          |
+| ------------------------------------------ | ------------------------------------------------ |
+| [Vue 3](https://vuejs.org/)                | UI framework (Composition API, `<script setup>`) |
+| [Vite](https://vite.dev/)                  | Bundler and dev server                           |
+| [PrimeVue 3](https://primevue.org/)        | Component library (Lara theme)                   |
+| [PrimeIcons](https://primevue.org/icons/)  | Iconography                                      |
+| [Tailwind CSS 4](https://tailwindcss.com/) | Utility-first styling                            |
+| [vue-i18n](https://vue-i18n.intlify.dev/)  | ES / EN internationalization                     |
+| [Font Awesome](https://fontawesome.com/)   | Additional icons                                 |
 
 ### Project structure
 

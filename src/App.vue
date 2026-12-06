@@ -1,27 +1,27 @@
 <script setup>
-import MyContactForm from './components/MyContactForm.vue';
-import MyCoursesCertifications from './components/MyCoursesCertifications.vue';
-import MyFooter from './components/MyFooter.vue';
-import MyJourney from './components/MyJourney.vue';
-import MyPresentation from './components/MyPresentation.vue';
-import MyProjects from './components/MyProjects.vue';
+import MyContactForm from './components/MyContactForm.vue'
+import MyCoursesCertifications from './components/MyCoursesCertifications.vue'
+import MyFooter from './components/MyFooter.vue'
+import MyJourney from './components/MyJourney.vue'
+import MyPresentation from './components/MyPresentation.vue'
+import MyProjects from './components/MyProjects.vue'
 import MyToolbar from './components/MyToolbar.vue'
 </script>
 
 <template>
   <header class="sticky top-0 z-50">
-    <MyToolbar/>
+    <MyToolbar />
   </header>
 
   <main>
-    <MyPresentation/>
-    <MyProjects/>
-    <MyJourney/>
-    <MyCoursesCertifications/>
-    <MyContactForm/>
+    <MyPresentation />
+    <MyProjects />
+    <MyJourney />
+    <MyCoursesCertifications />
+    <MyContactForm />
   </main>
 
-  <MyFooter/>
+  <MyFooter />
 </template>
 
 <style scoped></style>

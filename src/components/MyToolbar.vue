@@ -1,76 +1,74 @@
 <script setup>
-import { ref, onMounted } from "vue";
-import { useI18n } from "vue-i18n";
+import { ref, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-const { t, locale } = useI18n();
+const { t, locale } = useI18n()
 
 function toggleLanguage() {
-  locale.value = locale.value === "es" ? "en" : "es";
-  localStorage.setItem("locale", locale.value);
+  locale.value = locale.value === 'es' ? 'en' : 'es'
+  localStorage.setItem('locale', locale.value)
 }
 
 const labelButtonToolbarCenter = [
-  { key: "nav.proyectos", target: "proyectos" },
-  { key: "nav.trayectoria", target: "trayectoria" },
-  { key: "nav.cursos", target: "cursos" },
-  { key: "nav.contacto", target: "contacto" },
-];
+  { key: 'nav.proyectos', target: 'proyectos' },
+  { key: 'nav.trayectoria', target: 'trayectoria' },
+  { key: 'nav.cursos', target: 'cursos' },
+  { key: 'nav.contacto', target: 'contacto' },
+]
 
 function scrollToSection(target) {
   document.getElementById(target)?.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+    behavior: 'smooth',
+    block: 'start',
+  })
 }
 
-const isDarkMode = ref(false);
+const isDarkMode = ref(false)
 
 function applyTheme(dark) {
-  const link = document.getElementById("theme-link");
-  if (!link) return;
-  link.href = dark
-    ? "/themes/lara-dark-blue/theme.css"
-    : "/themes/lara-light-blue/theme.css";
-  document.documentElement.classList.toggle("dark", dark);
+  const link = document.getElementById('theme-link')
+  if (!link) return
+  link.href = dark ? '/themes/lara-dark-blue/theme.css' : '/themes/lara-light-blue/theme.css'
+  document.documentElement.classList.toggle('dark', dark)
 }
 
 function toggleDarkMode() {
-  isDarkMode.value = !isDarkMode.value;
-  applyTheme(isDarkMode.value);
-  localStorage.setItem("darkMode", isDarkMode.value ? "1" : "0");
+  isDarkMode.value = !isDarkMode.value
+  applyTheme(isDarkMode.value)
+  localStorage.setItem('darkMode', isDarkMode.value ? '1' : '0')
 }
 
 onMounted(() => {
-  isDarkMode.value = localStorage.getItem("darkMode") === "1";
-  applyTheme(isDarkMode.value);
-});
+  isDarkMode.value = localStorage.getItem('darkMode') === '1'
+  applyTheme(isDarkMode.value)
+})
 
 const labelButtonToolbarEnd = [
-  { id: "cv", icon: "pi pi-download" },
-  { id: "lang", icon: "pi pi-language", command: toggleLanguage },
-  { id: "theme", icon: "pi pi-moon", command: toggleDarkMode },
-];
+  { id: 'cv', icon: 'pi pi-download' },
+  { id: 'lang', icon: 'pi pi-language', command: toggleLanguage },
+  { id: 'theme', icon: 'pi pi-moon', command: toggleDarkMode },
+]
 
 function iconoBoton(button) {
-  if (button.id === "theme") return isDarkMode.value ? "pi pi-sun" : "pi pi-moon";
-  return button.icon;
+  if (button.id === 'theme') return isDarkMode.value ? 'pi pi-sun' : 'pi pi-moon'
+  return button.icon
 }
 
 function labelBoton(button) {
-  if (button.id === "cv") return t("botones.cv");
-  if (button.id === "lang") return locale.value === "es" ? "EN" : "ES";
-  if (button.id === "theme")
-    return isDarkMode.value ? t("botones.claro") : t("botones.oscuro");
-  return "";
+  if (button.id === 'cv') return t('botones.cv')
+  if (button.id === 'lang') return locale.value === 'es' ? 'EN' : 'ES'
+  if (button.id === 'theme') return isDarkMode.value ? t('botones.claro') : t('botones.oscuro')
+  return ''
 }
-
 </script>
 
 <template>
   <Toolbar style="padding: 1rem 1rem 1rem 1rem">
     <template #start>
       <div class="inline-flex">
-        <span class="inline-flex items-center gap-2 font-mono text-sm font-semibold text-foreground">
+        <span
+          class="inline-flex items-center gap-2 font-mono text-sm font-semibold text-foreground"
+        >
           <img src="/johan-dev-logo.png" alt="Johan.Dev" class="h-7 w-auto" />
           Johan.Dev
         </span>
@@ -82,10 +80,11 @@ function labelBoton(button) {
           v-for="button in labelButtonToolbarCenter"
           :key="button.key"
           :label="$t(button.key)"
-          text plain
+          text
+          plain
           class="rounded-md px-3 py-1.5 font-mono text-xs text-muted-foreground transitions-colors hover:bg-gray-200 hover:text-foreground focus:outline-none focus:ring-0"
           @click="scrollToSection(button.target)"
-          />
+        />
       </div>
     </template>
 
@@ -106,6 +105,4 @@ function labelBoton(button) {
   </Toolbar>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>
