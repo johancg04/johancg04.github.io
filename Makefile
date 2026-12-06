@@ -1,7 +1,7 @@
 ship: rmc rmi build image run
 
 build:
-	npm run build
+	pnpm build
 image:
 	docker build -t mi-web:1.0.0 .
 rmi:

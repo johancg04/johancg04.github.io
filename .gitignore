@@ -38,7 +38,5 @@ __screenshots__/
 # Vite
 *.timestamp-*-*.mjs
 .vscode/extensions.json
-package.json
-package-lock.json
 .env
 .env.*

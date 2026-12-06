@@ -64,22 +64,22 @@ mi-web/
 ### Requisitos
 
 - Node.js `^22.18.0` o `>=24.12.0`
-- npm
+- pnpm
 
 ### Instalación y uso
 
 ```sh
 # 1. Instalar dependencias
-npm install
+pnpm install
 
 # 2. Servidor de desarrollo (recarga en caliente)
-npm run dev
+pnpm dev
 
 # 3. Compilar para producción
-npm run build
+pnpm build
 
 # 4. Previsualizar el build de producción
-npm run preview
+pnpm preview
 ```
 
 ### Cómo funcionan las funciones clave
@@ -153,22 +153,22 @@ mi-web/
 ### Requirements
 
 - Node.js `^22.18.0` or `>=24.12.0`
-- npm
+- pnpm
 
 ### Setup and usage
 
 ```sh
 # 1. Install dependencies
-npm install
+pnpm install
 
 # 2. Development server (hot reload)
-npm run dev
+pnpm dev
 
 # 3. Build for production
-npm run build
+pnpm build
 
 # 4. Preview the production build
-npm run preview
+pnpm preview
 ```
 
 ### How the key features work

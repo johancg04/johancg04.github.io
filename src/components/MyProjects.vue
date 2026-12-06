@@ -1,18 +1,7 @@
 <script setup>
-    const proyectos = [
-        {
-            'nombre': 'SpotGo',
-            'descripcion': "SpotGo es una solución diseñada para optimizar la gestión de estacionamientos con alta demanda mediante la organización eficiente de los espacios según el tipo de usuario, reduciendo el tiempo que los conductores emplean en encontrar un lugar disponible y mejorando tanto la experiencia de los usuarios como la eficiencia del personal administrativo.",
-            'tecnologias': ["Java", "SpringBoot", "Angular", "TypeScript", "PostgresSql"],
-            'enlace': "https://github.com/axiora-upc"
-        },
-        {
-            'nombre': 'Mi web',
-            'descripcion': "Simulacion de servicios de encomiendas - backend, este sitio web presenta mi perfil como estudiante de Ingeniería de Software, donde comparto mi formación académica, habilidades técnicas, proyectos desarrollados y los conocimientos que he adquirido durante mi proceso de aprendizaje.",
-            'tecnologias': ["JavaScript", "Vue", "TailwindCss", "PrimeVue3"],
-            "enlace": "https://github.com/johancg04/mi-web-vue"
-        }
-    ]
+import { usePortfolio } from '@/composables/usePortfolio'
+
+const { proyectos } = usePortfolio()
 </script>
 
 <template>
@@ -23,7 +12,7 @@
             <p class="mt-3 max-w-2xl text-sm text-muted-foreground">{{ $t('proyectos.enunciado') }}</p>
         </div>
         <div class="flex flex-wrap justify-center gap-7 mt-5">
-            <a v-for="proyecto in proyectos" :href="proyecto.enlace" target="_blank">
+            <a v-for="proyecto in proyectos" :key="proyecto.nombre" :href="proyecto.enlace" target="_blank">
                 <Card style="width: 25rem; overflow: hidden" class="group flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:card-glow">
                     <template #title>{{ proyecto.nombre }}</template>
                     <template #content>
@@ -36,7 +25,7 @@
                             <Chip class="px-2.5 py-0.5 justify-center font-normal text-[11px]" :label="tecnologia" v-for="tecnologia in proyecto.tecnologias"/>
                         </div>
                         <div class="mt-4 text-xs text-primary text-green-500">
-                            <span class="font-mono">Ver repositorio</span>
+                            <span class="font-mono">{{ $t('proyectos.verRepositorio') }}</span>
                             <span class="ml-1">-></span>
                         </div>
                     </template>
