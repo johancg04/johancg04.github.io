@@ -41,7 +41,8 @@
   "proyectos": {
     "titulo": "Featured Projects",
     "enunciado": "Exercises and prototypes where I apply what I learn.",
-    "verRepositorio": "View repository"
+    "verRepositorio": "View repository",
+    "nuevaPestana": "(opens in a new tab)"
   },
   "trayectoria": {
     "titulo": "Journey"
@@ -54,13 +55,14 @@
     "filtros": "Filter certifications",
     "verMas": "Show more",
     "verMenos": "Show less",
-    "mostrando": "Showing {visibles} of {total}"
+    "mostrando": "Showing {visibles} of {total}",
+    "nuevaPestana": "(opens in a new tab)"
   },
   "contacto": {
     "titulo": "Contact me",
     "enunciado": "Collaboration, internships or technical questions? Reach out through any of these channels or leave me a message.",
     "formulario": {
-      "titulo": "SEND ME A MESSAGE",
+      "titulo": "Send me a message",
       "nombre": "Name",
       "correo": "Email",
       "mensaje": "Message",

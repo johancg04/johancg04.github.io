@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
+import { computed, ref, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Drawer from 'primevue/drawer'
 import { usePortfolio } from '@/composables/usePortfolio'
@@ -43,25 +43,29 @@ const temaAria = computed(() =>
   isDarkMode.value ? t('botones.temaClaroAria') : t('botones.temaOscuroAria'),
 )
 
-// Navegación: scrollIntoView respeta el scroll-margin-top de .section-anchor.
+// Navegación: scrollIntoView respeta el scroll-padding-top de <html> (style.css). Después el foco
+// pasa al h2 de la sección (tabindex="-1"), para que el siguiente Tab siga desde allí.
 function comportamientoScroll() {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
 }
 
 function scrollToSection(target) {
-  document.getElementById(target)?.scrollIntoView({
-    behavior: comportamientoScroll(),
-    block: 'start',
-  })
+  const seccion = document.getElementById(target)
+  if (!seccion) return
+  seccion.scrollIntoView({ behavior: comportamientoScroll(), block: 'start' })
+  document.getElementById(`${target}-titulo`)?.focus({ preventScroll: true })
+  history.replaceState(null, '', `#${target}`)
 }
 
 function irAlInicio() {
   window.scrollTo({ top: 0, behavior: comportamientoScroll() })
 }
 
-// Menú móvil (Drawer): el foco vuelve al botón que lo abrió al cerrarse.
+// Menú móvil (Drawer): el foco vuelve al botón que lo abrió al cerrarse (Escape, clic fuera,
+// botón cerrar). Si se cerró al elegir un enlace, el foco va a la sección elegida.
 const menuAbierto = ref(false)
 const botonMenu = ref(null)
+let seccionElegida = null
 
 function abrirMenu() {
   menuAbierto.value = true
@@ -71,14 +75,21 @@ function cerrarMenu() {
   menuAbierto.value = false
 }
 
-function devolverFoco() {
+async function devolverFoco() {
+  if (seccionElegida) {
+    const target = seccionElegida
+    seccionElegida = null
+    await nextTick()
+    scrollToSection(target)
+    return
+  }
   const el = botonMenu.value?.$el ?? botonMenu.value
   el?.focus({ preventScroll: true })
 }
 
 function elegirSeccion(target) {
+  seccionElegida = target
   cerrarMenu()
-  scrollToSection(target)
 }
 
 // Al pasar a escritorio con el menú abierto, se cierra.
@@ -87,8 +98,9 @@ function alCambiarAncho(e) {
   if (e.matches) cerrarMenu()
 }
 
-// Sección activa: la primera (en orden) que cruza la franja superior de la ventana.
-// La franja empieza bajo la cabecera y el scroll-margin, para no marcar la sección anterior.
+// Sección activa: la última (en orden) que cruza la franja superior de la ventana (bajo la
+// cabecera y hasta el 35 % del alto). Así, al llegar a una sección, el final de la anterior que
+// aún asoma arriba no la sigue marcando.
 const seccionActiva = ref('')
 const visibles = new Set()
 let observer = null
@@ -101,9 +113,9 @@ function observarSecciones() {
         if (entry.isIntersecting) visibles.add(entry.target.id)
         else visibles.delete(entry.target.id)
       }
-      seccionActiva.value = secciones.find((s) => visibles.has(s.target))?.target ?? ''
+      seccionActiva.value = secciones.findLast((s) => visibles.has(s.target))?.target ?? ''
     },
-    { rootMargin: '-96px 0px -55% 0px' },
+    { rootMargin: '-64px 0px -65% 0px' },
   )
   for (const { target } of secciones) {
     const el = document.getElementById(target)
@@ -143,9 +155,7 @@ const claseAccion = [
 </script>
 
 <template>
-  <div
-    class="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:px-6 md:h-16 lg:gap-4 lg:px-8"
-  >
+  <div class="section-container flex h-14 items-center justify-between gap-2 md:h-16 lg:gap-3">
     <a
       href="#"
       :aria-label="$t('nav.inicio')"
@@ -155,7 +165,7 @@ const claseAccion = [
       ]"
       @click.prevent="irAlInicio"
     >
-      <img src="/johan-dev-logo.png" alt="" class="h-7 w-auto" />
+      <img src="/johan-dev-logo-64.webp" alt="" width="49" height="64" class="h-7 w-auto" />
       <span class="md:max-lg:sr-only">{{ $t('nav.marca') }}</span>
     </a>
 
@@ -168,7 +178,7 @@ const claseAccion = [
             :aria-current="seccionActiva === seccion.target ? 'true' : undefined"
             :class="[
               claseEnlace(seccion.target),
-              'inline-flex h-9 items-center whitespace-nowrap px-2 lg:px-3',
+              'inline-flex h-9 items-center whitespace-nowrap px-1.5 lg:px-2.5',
             ]"
             @click.prevent="scrollToSection(seccion.target)"
           >
@@ -185,7 +195,7 @@ const claseAccion = [
         target="_blank"
         rel="noopener noreferrer"
         :aria-label="$t('botones.cvAria')"
-        :class="[claseAccion, 'h-9 min-w-9 px-2.5 lg:px-3']"
+        :class="[claseAccion, 'h-9 min-w-9 px-2.5']"
       >
         <i class="pi pi-download" aria-hidden="true" />
         <span class="md:max-lg:sr-only">{{ $t('botones.cv') }}</span>
@@ -193,7 +203,7 @@ const claseAccion = [
       <Button
         unstyled
         :aria-label="$t('botones.idiomaAria')"
-        :class="[claseAccion, 'h-9 min-w-9 cursor-pointer px-2.5 lg:px-3']"
+        :class="[claseAccion, 'h-9 min-w-9 cursor-pointer px-2.5']"
         @click="toggleLanguage"
       >
         <i class="pi pi-language" aria-hidden="true" />
@@ -202,7 +212,7 @@ const claseAccion = [
       <Button
         unstyled
         :aria-label="temaAria"
-        :class="[claseAccion, 'h-9 min-w-9 cursor-pointer px-2.5 lg:px-3']"
+        :class="[claseAccion, 'h-9 min-w-9 cursor-pointer px-2.5']"
         @click="toggleDarkMode"
       >
         <i :class="temaIcono" aria-hidden="true" />
@@ -232,12 +242,14 @@ const claseAccion = [
       v-model:visible="menuAbierto"
       position="right"
       :header="$t('nav.menu')"
+      :block-scroll="true"
       :aria-label="$t('nav.menu')"
       :close-button-props="{
         severity: 'secondary',
         text: true,
         rounded: true,
         'aria-label': $t('nav.cerrarMenu'),
+        class: 'size-11',
       }"
       class="w-80 max-w-[85vw] border-l border-border bg-background text-foreground"
       @after-hide="devolverFoco"

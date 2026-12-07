@@ -41,7 +41,8 @@
   "proyectos": {
     "titulo": "Proyectos destacados",
     "enunciado": "Ejercicios y prototipos donde aplico lo aprendido.",
-    "verRepositorio": "Ver repositorio"
+    "verRepositorio": "Ver repositorio",
+    "nuevaPestana": "(se abre en una pestaña nueva)"
   },
   "trayectoria": {
     "titulo": "Trayectoria"
@@ -54,13 +55,14 @@
     "filtros": "Filtrar certificaciones",
     "verMas": "Ver más",
     "verMenos": "Ver menos",
-    "mostrando": "Mostrando {visibles} de {total}"
+    "mostrando": "Mostrando {visibles} de {total}",
+    "nuevaPestana": "(se abre en una pestaña nueva)"
   },
   "contacto": {
     "titulo": "Contáctame",
     "enunciado": "¿Colaboración, prácticas o dudas técnicas? Escríbeme por cualquiera de estos canales o déjame un mensaje.",
     "formulario": {
-      "titulo": "ENVÍAME UN MENSAJE",
+      "titulo": "Envíame un mensaje",
       "nombre": "Nombre",
       "correo": "Correo",
       "mensaje": "Mensaje",

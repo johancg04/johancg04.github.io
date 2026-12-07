@@ -1,7 +1,8 @@
 <script setup>
 import { computed } from 'vue'
 import { usePortfolio } from '@/composables/usePortfolio'
-import banner from '@/assets/images/banner.png'
+import banner1376 from '@/assets/images/banner-1376.webp'
+import banner688 from '@/assets/images/banner-688.webp'
 
 const { perfil, certificaciones } = usePortfolio()
 const name = computed(() => perfil.value.nombre)
@@ -21,6 +22,12 @@ const estadisticas = computed(() => [
   { clave: 'universidadDetail', valor: null },
 ])
 
+// Banner (LCP): WebP en dos anchos; sizes sigue el layout (ancho útil en móvil, máx. 28 rem
+// hasta sm, 32 rem en sm-md y columna de 24 rem en lg).
+const bannerSrcset = `${banner688} 688w, ${banner1376} 1376w`
+const bannerSizes =
+  '(min-width: 1024px) 24rem, (min-width: 640px) 32rem, min(28rem, calc(100vw - 2rem))'
+
 // Clases comunes de los botones de acción (alto mínimo de 44 px y foco visible).
 const boton =
   'inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-primary px-5 py-2 font-mono text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-auto'
@@ -30,7 +37,10 @@ const boton =
   <section class="section-container flex flex-col gap-6 pt-6 pb-12 sm:pt-10">
     <div class="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-10">
       <img
-        :src="banner"
+        :src="banner1376"
+        :srcset="bannerSrcset"
+        :sizes="bannerSizes"
+        fetchpriority="high"
         :alt="$t('presentacion.bannerAlt')"
         width="1376"
         height="768"
