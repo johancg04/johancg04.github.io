@@ -26,6 +26,7 @@
   --primary-foreground: #ffffff;
   --ring: #047857;
   --danger: #b91c1c; /* red-700 */
+  --success: #15803d; /* green-700 */
 }
 
 .dark {
@@ -43,6 +44,7 @@
   --primary-foreground: #09090b; /* zinc-950 */
   --ring: #34d399;
   --danger: #f87171; /* red-400 */
+  --success: #4ade80; /* green-400 */
 }
 
 /* Mapeo de los tokens a utilidades de Tailwind (bg-card, text-muted-foreground, etc.) */
@@ -61,6 +63,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-ring: var(--ring);
   --color-danger: var(--danger);
+  --color-success: var(--success);
 }
 
 /* Estilos base: colores del documento y color de borde por defecto */
