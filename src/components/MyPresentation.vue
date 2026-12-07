@@ -74,6 +74,7 @@ const boton =
           >
             <span class="pi pi-download" aria-hidden="true"></span>
             {{ $t('presentacion.botonesPresentation.descargarCV') }}
+            <span class="sr-only">{{ $t('presentacion.nuevaPestana') }}</span>
           </a>
           <a
             href="#contacto"
