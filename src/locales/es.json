@@ -3,12 +3,23 @@
     "proyectos": "Proyectos destacados",
     "trayectoria": "Trayectoria",
     "cursos": "Cursos y Certificaciones",
-    "contacto": "Contáctame"
+    "contacto": "Contáctame",
+    "etiqueta": "Navegación principal",
+    "marca": "Johan.Dev",
+    "inicio": "Johan.Dev, ir al inicio",
+    "menu": "Menú",
+    "abrirMenu": "Abrir menú",
+    "cerrarMenu": "Cerrar menú"
   },
   "botones": {
     "cv": "CV",
     "oscuro": "Oscuro",
-    "claro": "Claro"
+    "claro": "Claro",
+    "cvAria": "Ver CV (se abre en una pestaña nueva)",
+    "idioma": "EN",
+    "idiomaAria": "EN: cambiar el idioma a inglés",
+    "temaOscuroAria": "Activar el modo oscuro",
+    "temaClaroAria": "Activar el modo claro"
   },
   "presentacion": {
     "etiqueta": "ESTUDIANTE DE INGENIERÍA DE SOFTWARE",
