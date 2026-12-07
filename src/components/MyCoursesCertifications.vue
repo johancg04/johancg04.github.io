@@ -75,7 +75,7 @@ async function verMenos() {
     id="cursos"
     ref="seccion"
     aria-labelledby="cursos-titulo"
-    class="section-container section-anchor pb-12"
+    class="section-container pb-12"
   >
     <h2 id="cursos-titulo" tabindex="-1" class="section-title focus:outline-none">
       {{ $t('cursos.titulo') }}

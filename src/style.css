@@ -93,11 +93,6 @@
   @apply mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8;
 }
 
-/* Ancla de sección: deja espacio para la cabecera fija al navegar con #id */
-@utility section-anchor {
-  scroll-margin-top: calc(var(--header-h) + 1rem);
-}
-
 /* Título h2 de sección, con el separador superior */
 @utility section-title {
   @apply border-t border-border pt-12 pb-4 text-2xl font-semibold tracking-tight sm:text-3xl;

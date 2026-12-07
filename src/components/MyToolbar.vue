@@ -43,7 +43,7 @@ const temaAria = computed(() =>
   isDarkMode.value ? t('botones.temaClaroAria') : t('botones.temaOscuroAria'),
 )
 
-// Navegación: scrollIntoView respeta el scroll-margin-top de .section-anchor. Después el foco
+// Navegación: scrollIntoView respeta el scroll-padding-top de <html> (style.css). Después el foco
 // pasa al h2 de la sección (tabindex="-1"), para que el siguiente Tab siga desde allí.
 function comportamientoScroll() {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'

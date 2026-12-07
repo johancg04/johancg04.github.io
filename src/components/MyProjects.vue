@@ -12,11 +12,7 @@ const cardPt = {
 </script>
 
 <template>
-  <section
-    id="proyectos"
-    aria-labelledby="proyectos-titulo"
-    class="section-container section-anchor pb-12"
-  >
+  <section id="proyectos" aria-labelledby="proyectos-titulo" class="section-container pb-12">
     <h2 id="proyectos-titulo" tabindex="-1" class="section-title focus:outline-none">
       {{ $t('proyectos.titulo') }}
     </h2>

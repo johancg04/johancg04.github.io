@@ -5,11 +5,7 @@ const { trayectoria } = usePortfolio()
 </script>
 
 <template>
-  <section
-    id="trayectoria"
-    aria-labelledby="trayectoria-titulo"
-    class="section-container section-anchor pb-12"
-  >
+  <section id="trayectoria" aria-labelledby="trayectoria-titulo" class="section-container pb-12">
     <h2 id="trayectoria-titulo" tabindex="-1" class="section-title focus:outline-none">
       {{ $t('trayectoria.titulo') }}
     </h2>

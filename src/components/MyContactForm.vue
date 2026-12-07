@@ -46,11 +46,7 @@ const claseLabel = 'mb-2 block text-sm font-medium text-foreground'
 </script>
 
 <template>
-  <section
-    id="contacto"
-    aria-labelledby="contacto-titulo"
-    class="section-container section-anchor pb-16"
-  >
+  <section id="contacto" aria-labelledby="contacto-titulo" class="section-container pb-16">
     <h2 id="contacto-titulo" tabindex="-1" class="section-title focus:outline-none">
       {{ $t('contacto.titulo') }}
     </h2>
