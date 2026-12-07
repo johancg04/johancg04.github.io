@@ -54,7 +54,14 @@
       "asunto": "Contacto desde el portafolio",
       "placeholderNombre": "Tu nombre",
       "placeholderCorreo": "usuario{'@'}gmail.com"
-    }
+    },
+    "redes": "Canales de contacto",
+    "nuevaPestana": "(se abre en una pestaña nueva)"
+  },
+  "footer": {
+    "derechos": "Todos los derechos reservados.",
+    "redes": "Redes sociales",
+    "nuevaPestana": "(se abre en una pestaña nueva)"
   },
   "meta": {
     "titulo": "Johan.Dev {'|'} Estudiante de Ingeniería de Software",

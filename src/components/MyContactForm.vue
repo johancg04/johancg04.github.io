@@ -35,126 +35,155 @@ async function enviar() {
     estado.value = 'error'
   }
 }
+
+// Los enlaces web se abren en una pestaña nueva; mailto: no (abriría una pestaña vacía).
+const esExterno = (link) => /^https?:/.test(link)
+
+// Clases comunes de los campos: mismo fondo y borde en input y textarea, alto mínimo de 44 px.
+const claseCampo =
+  'block min-h-11 w-full rounded-md border border-border bg-background px-3 py-2.5 text-base text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring sm:text-sm'
+const claseLabel = 'mb-2 block text-sm font-medium text-foreground'
 </script>
 
 <template>
-  <section id="contacto" class="section-container section-anchor pb-4 mb-15">
-    <div class="mb-5">
-      <h2 class="section-title">
-        {{ $t('contacto.titulo') }}
-      </h2>
-      <p class="text-sm text-muted-foreground">
-        {{ $t('contacto.enunciado') }}
-      </p>
-      <div class="flex flex-wrap justify-center gap-7 mt-5">
+  <section id="contacto" class="section-container section-anchor mb-15 pb-4">
+    <h2 class="section-title">
+      {{ $t('contacto.titulo') }}
+    </h2>
+    <p class="text-sm text-muted-foreground">
+      {{ $t('contacto.enunciado') }}
+    </p>
+
+    <ul :aria-label="$t('contacto.redes')" class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <li v-for="profile in profiles" :key="profile.link" class="min-w-0">
         <a
-          v-for="profile in profiles"
-          :key="profile.link"
           :href="profile.link"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full max-w-[25rem] rounded-xl focus-visible:ring-2 focus-visible:ring-ring"
+          :target="esExterno(profile.link) ? '_blank' : undefined"
+          :rel="esExterno(profile.link) ? 'noopener noreferrer' : undefined"
+          class="group flex h-full min-h-11 items-center gap-3 rounded-xl border border-border bg-card p-4 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary hover:card-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none motion-reduce:hover:translate-y-0"
         >
-          <Card
-            class="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-card p-3 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary hover:card-glow"
+          <span
+            class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-primary"
+            aria-hidden="true"
           >
-            <template #title>
-              <span class="text-lg">{{ profile.name }}</span>
-            </template>
-            <template #header>
-              <span :class="profile.icon" class="text-lg text-primary block text-center"></span>
-            </template>
-            <template #content>
-              <p class="mt-2 text-xs text-muted-foreground">
-                {{ profile.description }}
-              </p>
-            </template>
-          </Card>
+            <span :class="profile.icon" class="text-lg"></span>
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block text-sm font-semibold tracking-wide">{{ profile.name }}</span>
+            <span class="mt-0.5 block text-xs break-all text-muted-foreground">
+              {{ profile.description }}
+            </span>
+            <span v-if="esExterno(profile.link)" class="sr-only">
+              {{ $t('contacto.nuevaPestana') }}
+            </span>
+          </span>
+          <span
+            v-if="esExterno(profile.link)"
+            class="pi pi-arrow-up-right shrink-0 text-xs text-muted-foreground transition-colors group-hover:text-primary"
+            aria-hidden="true"
+          ></span>
         </a>
-      </div>
-    </div>
-    <div class="mt-15">
-      <form class="border border-border bg-card px-15 py-10 rounded-md" @submit.prevent="enviar">
-        <p class="font-mono mb-7">{{ $t('contacto.formulario.titulo') }}</p>
-        <div class="grid gap-6 mb-6 sm:grid-cols-2">
-          <div>
-            <label for="first_name" class="block mb-2.5 text-sm font-medium text-foreground">{{
-              $t('contacto.formulario.nombre')
-            }}</label>
-            <input
-              id="first_name"
-              v-model.trim="form.nombre"
-              type="text"
-              name="name"
-              autocomplete="name"
-              maxlength="100"
-              class="bg-background border border-border text-foreground text-sm rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary block w-full px-3 py-2.5 shadow-xs placeholder:text-muted-foreground"
-              :placeholder="$t('contacto.formulario.placeholderNombre')"
-              required
-            />
-          </div>
-          <div>
-            <label for="email" class="block mb-2.5 text-sm font-medium text-foreground">{{
-              $t('contacto.formulario.correo')
-            }}</label>
-            <input
-              id="email"
-              v-model.trim="form.correo"
-              type="email"
-              name="email"
-              autocomplete="email"
-              maxlength="150"
-              class="bg-background border border-border text-foreground text-sm rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary block w-full px-3 py-2.5 shadow-xs placeholder:text-muted-foreground"
-              :placeholder="$t('contacto.formulario.placeholderCorreo')"
-              required
-            />
-          </div>
-        </div>
-        <div class="mb-6">
-          <label for="message" class="block mb-2.5 text-sm font-medium text-foreground">{{
-            $t('contacto.formulario.mensaje')
-          }}</label>
-          <Textarea
-            id="message"
-            v-model.trim="form.mensaje"
-            name="message"
-            rows="5"
-            maxlength="2000"
+      </li>
+    </ul>
+
+    <form
+      class="mt-12 rounded-xl border border-border bg-card p-5 text-card-foreground sm:p-8 md:p-10"
+      :aria-busy="estado === 'sending'"
+      aria-labelledby="contacto-form-titulo"
+      @submit.prevent="enviar"
+    >
+      <h3 id="contacto-form-titulo" class="mb-6 font-mono text-sm font-semibold tracking-wider">
+        {{ $t('contacto.formulario.titulo') }}
+      </h3>
+      <div class="mb-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div class="min-w-0">
+          <label for="first_name" :class="claseLabel">{{ $t('contacto.formulario.nombre') }}</label>
+          <input
+            id="first_name"
+            v-model.trim="form.nombre"
+            type="text"
+            name="name"
+            autocomplete="name"
+            maxlength="100"
+            :class="claseCampo"
+            :placeholder="$t('contacto.formulario.placeholderNombre')"
             required
-            class="bg-background border border-border text-foreground text-sm rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary block w-full px-3 py-2.5 shadow-xs placeholder:text-muted-foreground"
           />
         </div>
-        <!-- honeypot: oculto para personas -->
-        <input
-          v-model="form.empresa"
-          type="text"
-          name="empresa"
-          tabindex="-1"
-          autocomplete="off"
-          aria-hidden="true"
-          class="hidden"
+        <div class="min-w-0">
+          <label for="email" :class="claseLabel">{{ $t('contacto.formulario.correo') }}</label>
+          <input
+            id="email"
+            v-model.trim="form.correo"
+            type="email"
+            name="email"
+            autocomplete="email"
+            maxlength="150"
+            :class="claseCampo"
+            :placeholder="$t('contacto.formulario.placeholderCorreo')"
+            required
+          />
+        </div>
+      </div>
+      <div class="mb-6">
+        <label for="message" :class="claseLabel">{{ $t('contacto.formulario.mensaje') }}</label>
+        <!-- unstyled: sin los estilos de PrimeVue, el textarea usa las mismas clases que los inputs -->
+        <Textarea
+          id="message"
+          v-model.trim="form.mensaje"
+          unstyled
+          name="message"
+          rows="5"
+          maxlength="2000"
+          required
+          :class="[claseCampo, 'resize-y']"
         />
-        <button
-          type="submit"
-          :disabled="estado === 'sending'"
-          class="border border-primary bg-primary text-primary-foreground inline-flex items-center justify-center gap-2 font-medium cursor-pointer font-mono rounded-md h-9 px-4 py-2 text-xs transition-colors hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          <span class="pi" :class="estado === 'sending' ? 'pi-spin pi-spinner' : 'pi-send'"></span>
-          {{
-            estado === 'sending'
-              ? $t('contacto.formulario.enviando')
-              : $t('contacto.formulario.enviar')
-          }}
-        </button>
-        <p v-if="estado === 'success'" role="status" class="mt-4 text-sm text-primary">
-          {{ $t('contacto.formulario.exito') }}
-        </p>
-        <p v-if="estado === 'error'" role="alert" class="mt-4 text-sm text-danger">
-          {{ $t('contacto.formulario.error') }}
-        </p>
-      </form>
-    </div>
+      </div>
+      <!-- honeypot: oculto para personas -->
+      <input
+        v-model="form.empresa"
+        type="text"
+        name="empresa"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+        class="hidden"
+      />
+      <button
+        type="submit"
+        :disabled="estado === 'sending'"
+        class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-primary bg-primary px-6 py-2.5 font-mono text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+      >
+        <span
+          class="pi"
+          :class="estado === 'sending' ? 'pi-spin pi-spinner' : 'pi-send'"
+          aria-hidden="true"
+        ></span>
+        {{
+          estado === 'sending'
+            ? $t('contacto.formulario.enviando')
+            : $t('contacto.formulario.enviar')
+        }}
+      </button>
+      <p
+        v-if="estado === 'success'"
+        role="status"
+        class="mt-5 flex items-start gap-3 rounded-md border border-primary/40 bg-primary/10 p-3 text-sm text-foreground"
+      >
+        <span class="pi pi-check-circle mt-0.5 shrink-0 text-primary" aria-hidden="true"></span>
+        <span>{{ $t('contacto.formulario.exito') }}</span>
+      </p>
+      <p
+        v-if="estado === 'error'"
+        role="alert"
+        class="mt-5 flex items-start gap-3 rounded-md border border-danger/40 bg-danger/10 p-3 text-sm text-foreground"
+      >
+        <span
+          class="pi pi-exclamation-circle mt-0.5 shrink-0 text-danger"
+          aria-hidden="true"
+        ></span>
+        <span>{{ $t('contacto.formulario.error') }}</span>
+      </p>
+    </form>
   </section>
 </template>
-
-<style scoped></style>
