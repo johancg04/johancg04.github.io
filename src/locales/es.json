@@ -12,7 +12,7 @@
   },
   "presentacion": {
     "etiqueta": "ESTUDIANTE DE INGENIERÍA DE SOFTWARE",
-    "descripcion": "Estudiante de Ingeniería de Software apasionado por el desarrollo de software y el aprendizaje continuo. Actualmente fortaleciendo mis conocimientos en Python, Java, C#, JavaScript, Vue, Angular, SQL, MongoDB y Docker, mientras desarrollo proyectos que me permiten aplicar buenas prácticas y seguir creciendo como desarrollador. Siempre estoy abierto a nuevos retos, tecnologías y oportunidades de aprendizaje. Puedes contactarme en {correo}.",
+    "descripcion": "Estudiante de Ingeniería de Software en la UPC (sexto ciclo) y practicante de Inteligencia Artificial en el área de I+D de Liderman. Desarrollo aplicaciones web full stack con JavaScript, TypeScript, Vue, Angular, Python y Fastify, junto con PostgreSQL, MongoDB y Docker, y aplico IA generativa para mejorar la calidad y la seguridad del software. Destaco por mi capacidad de aprendizaje y el trabajo en equipo. Puedes contactarme en {correo}.",
     "botonesPresentation": {
       "descargarCV": "Descargar CV",
       "contactame": "Contáctame"
@@ -35,6 +35,7 @@
   },
   "cursos": {
     "titulo": "Cursos y Certificaciones",
+    "destacados": "Destacados",
     "todas": "Todas",
     "verCertificado": "Ver certificado"
   },

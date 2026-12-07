@@ -8,14 +8,16 @@ const { certificaciones } = usePortfolio()
 
 const institutions = computed(() => [...new Set(certificaciones.value.map((c) => c.institucion))])
 
-// null = sin filtro (el texto "Todas" depende del idioma)
-const filtroActivo = ref(null)
+// Filtros especiales; los textos dependen del idioma. Por defecto se muestran los destacados.
+const DESTACADOS = Symbol('destacados')
+const TODAS = Symbol('todas')
+const filtroActivo = ref(DESTACADOS)
 
-const certificacionesFiltradas = computed(() =>
-  filtroActivo.value === null
-    ? certificaciones.value
-    : certificaciones.value.filter((c) => c.institucion === filtroActivo.value),
-)
+const certificacionesFiltradas = computed(() => {
+  if (filtroActivo.value === TODAS) return certificaciones.value
+  if (filtroActivo.value === DESTACADOS) return certificaciones.value.filter((c) => c.destacado)
+  return certificaciones.value.filter((c) => c.institucion === filtroActivo.value)
+})
 </script>
 
 <template>
@@ -26,11 +28,19 @@ const certificacionesFiltradas = computed(() =>
       <span>{{ $t('cursos.titulo') }}</span>
     </div>
     <div class="mt-2 flex flex-wrap gap-2">
-      <button class="cursor-pointer ml-2" @click="filtroActivo = null">
+      <button class="cursor-pointer ml-2" @click="filtroActivo = DESTACADOS">
+        <Chip
+          :label="t('cursos.destacados')"
+          icon="pi pi-star"
+          class="px-3 py-1 justify-center font-normal text-[11px]"
+          :class="filtroActivo === DESTACADOS ? 'bg-green-500 text-white' : ''"
+        />
+      </button>
+      <button class="cursor-pointer ml-2" @click="filtroActivo = TODAS">
         <Chip
           :label="t('cursos.todas')"
           class="px-3 py-1 justify-center font-normal text-[11px]"
-          :class="filtroActivo === null ? 'bg-green-500 text-white' : ''"
+          :class="filtroActivo === TODAS ? 'bg-green-500 text-white' : ''"
         />
       </button>
       <button
