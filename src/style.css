@@ -21,6 +21,7 @@
   --accent: #f1f5f9;
   --accent-foreground: #0f172a;
   --border: #e2e8f0; /* slate-200 */
+  --input: #64748b; /* slate-500: borde de campos de formulario, ≥ 3:1 */
   --primary: #047857; /* emerald-700 */
   --primary-foreground: #ffffff;
   --ring: #047857;
@@ -37,6 +38,7 @@
   --accent: #27272a;
   --accent-foreground: #fafafa;
   --border: #27272a; /* zinc-800 */
+  --input: #71717a; /* zinc-500 */
   --primary: #34d399; /* emerald-400 */
   --primary-foreground: #09090b; /* zinc-950 */
   --ring: #34d399;
@@ -54,6 +56,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
+  --color-input: var(--input);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-ring: var(--ring);
@@ -72,6 +75,8 @@
 
   html {
     color-scheme: light;
+    /* El foco y los anclajes no quedan tapados por la cabecera fija */
+    scroll-padding-top: calc(var(--header-h) + 1rem);
   }
 
   html.dark {
