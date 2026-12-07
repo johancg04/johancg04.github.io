@@ -9,19 +9,28 @@ const { trayectoria } = usePortfolio()
     <h2 class="section-title pb-7">
       {{ $t('trayectoria.titulo') }}
     </h2>
-    <div class="flex justify-center grid auto-rows-auto mx-auto gap-4 max-w-5xl pb-2">
-      <ol class="relative border-s border-primary">
-        <li v-for="journey in trayectoria" :key="journey.year" class="mb-10 ms-4">
-          <div
-            class="absolute w-3 h-3 bg-primary rounded-full mt-1.5 -start-1.5 border border-primary"
-          ></div>
-          <time class="text-sm font-mono leading-none text-primary">{{ journey.year }}</time>
-          <h3 class="text-lg font-semibold text-foreground my-2">{{ journey.title }}</h3>
-          <p class="mb-4 text-base font-normal text-muted-foreground">{{ journey.description }}</p>
+    <!-- Línea de tiempo: el borde izquierdo es la línea y cada punto se alinea con el año -->
+    <div class="mx-auto max-w-3xl ps-1.5">
+      <ol class="space-y-8 border-s-2 border-primary/40 pb-2">
+        <li v-for="journey in trayectoria" :key="journey.year" class="relative ps-6 sm:ps-8">
+          <span
+            class="absolute top-1 -start-[7px] size-3 rounded-full bg-primary ring-4 ring-background"
+            aria-hidden="true"
+          ></span>
+          <time
+            :datetime="String(journey.year)"
+            class="block font-mono text-sm leading-5 text-primary"
+          >
+            {{ journey.year }}
+          </time>
+          <h3 class="mt-1 text-lg leading-snug font-semibold text-foreground">
+            {{ journey.title }}
+          </h3>
+          <p class="mt-2 text-base leading-relaxed text-muted-foreground">
+            {{ journey.description }}
+          </p>
         </li>
       </ol>
     </div>
   </section>
 </template>
-
-<style scoped></style>

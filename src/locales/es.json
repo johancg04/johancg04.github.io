@@ -37,7 +37,12 @@
     "titulo": "Cursos y Certificaciones",
     "destacados": "Destacados",
     "todas": "Todas",
-    "verCertificado": "Ver certificado"
+    "verCertificado": "Ver certificado",
+    "filtros": "Filtrar certificaciones",
+    "verMas": "Ver más",
+    "verMenos": "Ver menos",
+    "mostrando": "Mostrando",
+    "de": "de"
   },
   "contacto": {
     "titulo": "Contáctame",

@@ -37,7 +37,12 @@
     "titulo": "Courses & Certifications",
     "destacados": "Featured",
     "todas": "All",
-    "verCertificado": "View certificate"
+    "verCertificado": "View certificate",
+    "filtros": "Filter certifications",
+    "verMas": "Show more",
+    "verMenos": "Show less",
+    "mostrando": "Showing",
+    "de": "of"
   },
   "contacto": {
     "titulo": "Contact me",
