@@ -1,2 +1,104 @@
+/* Orden de capas: las utilidades de Tailwind (posteriores) sobrescriben a PrimeVue */
 @layer theme, base, primevue;
 @import 'tailwindcss';
+
+/* La variante dark: sigue a la clase .dark de <html> (MyToolbar), no a prefers-color-scheme */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tokens de color. Claro alineado con la superficie slate de Lara y oscuro con zinc.
+ * Primario esmeralda: emerald-700 en claro y emerald-400 en oscuro (contraste AA).
+ */
+:root {
+  --header-h: 4.5rem;
+
+  --background: #ffffff;
+  --foreground: #0f172a; /* slate-900 */
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --muted: #f1f5f9; /* slate-100 */
+  --muted-foreground: #475569; /* slate-600 */
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
+  --border: #e2e8f0; /* slate-200 */
+  --primary: #047857; /* emerald-700 */
+  --primary-foreground: #ffffff;
+  --ring: #047857;
+  --danger: #b91c1c; /* red-700 */
+}
+
+.dark {
+  --background: #09090b; /* zinc-950 */
+  --foreground: #fafafa; /* zinc-50 */
+  --card: #18181b; /* zinc-900 */
+  --card-foreground: #fafafa;
+  --muted: #27272a; /* zinc-800 */
+  --muted-foreground: #a1a1aa; /* zinc-400 */
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --border: #27272a; /* zinc-800 */
+  --primary: #34d399; /* emerald-400 */
+  --primary-foreground: #09090b; /* zinc-950 */
+  --ring: #34d399;
+  --danger: #f87171; /* red-400 */
+}
+
+/* Mapeo de los tokens a utilidades de Tailwind (bg-card, text-muted-foreground, etc.) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-danger: var(--danger);
+}
+
+/* Estilos base: colores del documento y color de borde por defecto */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Contenedor común de las secciones: ancho máximo y margen lateral responsive */
+@utility section-container {
+  @apply mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8;
+}
+
+/* Ancla de sección: deja espacio para la cabecera fija al navegar con #id */
+@utility section-anchor {
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+}
+
+/* Título h2 de sección, con el separador superior */
+@utility section-title {
+  @apply border-t border-border pt-12 pb-4 text-2xl font-semibold tracking-tight sm:text-3xl;
+}
+
+/* Brillo suave esmeralda para el hover de las tarjetas */
+@utility card-glow {
+  box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--color-primary) 35%, transparent);
+}

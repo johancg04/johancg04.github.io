@@ -5,13 +5,11 @@ const { proyectos } = usePortfolio()
 </script>
 
 <template>
-  <div id="proyectos" class="mx-auto max-w-5xl scroll-mt-16 px-6 pb-4">
-    <div class="border-t border-border pt-12">
-      <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">
-        {{ $t('proyectos.titulo') }}
-      </h2>
-      <p class="mt-3 max-w-2xl text-sm text-muted-foreground">{{ $t('proyectos.enunciado') }}</p>
-    </div>
+  <section id="proyectos" class="section-container section-anchor pb-4">
+    <h2 class="section-title">
+      {{ $t('proyectos.titulo') }}
+    </h2>
+    <p class="max-w-2xl text-sm text-muted-foreground">{{ $t('proyectos.enunciado') }}</p>
     <div class="flex flex-wrap justify-center gap-7 mt-5">
       <a
         v-for="proyecto in proyectos"
@@ -19,10 +17,10 @@ const { proyectos } = usePortfolio()
         :href="proyecto.enlace"
         target="_blank"
         rel="noopener noreferrer"
+        class="w-full max-w-[25rem] rounded-xl focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Card
-          style="width: 25rem; overflow: hidden"
-          class="group flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:card-glow"
+          class="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-card p-5 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:card-glow"
         >
           <template #title>{{ proyecto.nombre }}</template>
           <template #content>
@@ -39,7 +37,7 @@ const { proyectos } = usePortfolio()
                 :label="tecnologia"
               />
             </div>
-            <div class="mt-4 text-xs text-primary text-green-500">
+            <div class="mt-4 text-xs text-primary">
               <span class="font-mono">{{ $t('proyectos.verRepositorio') }}</span>
               <span class="ml-1">-></span>
             </div>
@@ -47,7 +45,7 @@ const { proyectos } = usePortfolio()
         </Card>
       </a>
     </div>
-  </div>
+  </section>
 </template>
 
 <style scoped></style>

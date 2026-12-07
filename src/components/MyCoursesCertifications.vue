@@ -21,38 +21,54 @@ const certificacionesFiltradas = computed(() => {
 </script>
 
 <template>
-  <div id="cursos" class="mx-auto max-w-5xl scroll-mt-16 px-6 pb-12">
-    <div
-      class="text-2xl font-semibold tracking-tight sm:text-3xl pb-4 border-t border-border pt-12"
-    >
-      <span>{{ $t('cursos.titulo') }}</span>
-    </div>
+  <section id="cursos" class="section-container section-anchor pb-12">
+    <h2 class="section-title">
+      {{ $t('cursos.titulo') }}
+    </h2>
     <div class="mt-2 flex flex-wrap gap-2">
-      <button class="cursor-pointer ml-2" @click="filtroActivo = DESTACADOS">
+      <button
+        class="cursor-pointer ml-2 rounded-2xl focus-visible:ring-2 focus-visible:ring-ring"
+        @click="filtroActivo = DESTACADOS"
+      >
         <Chip
           :label="t('cursos.destacados')"
           icon="pi pi-star"
           class="px-3 py-1 justify-center font-normal text-[11px]"
-          :class="filtroActivo === DESTACADOS ? 'bg-green-500 text-white' : ''"
+          :class="
+            filtroActivo === DESTACADOS
+              ? 'bg-primary text-primary-foreground [&_.p-chip-icon]:text-primary-foreground'
+              : ''
+          "
         />
       </button>
-      <button class="cursor-pointer ml-2" @click="filtroActivo = TODAS">
+      <button
+        class="cursor-pointer ml-2 rounded-2xl focus-visible:ring-2 focus-visible:ring-ring"
+        @click="filtroActivo = TODAS"
+      >
         <Chip
           :label="t('cursos.todas')"
           class="px-3 py-1 justify-center font-normal text-[11px]"
-          :class="filtroActivo === TODAS ? 'bg-green-500 text-white' : ''"
+          :class="
+            filtroActivo === TODAS
+              ? 'bg-primary text-primary-foreground [&_.p-chip-icon]:text-primary-foreground'
+              : ''
+          "
         />
       </button>
       <button
         v-for="institution in institutions"
         :key="institution"
-        class="cursor-pointer ml-2"
+        class="cursor-pointer ml-2 rounded-2xl focus-visible:ring-2 focus-visible:ring-ring"
         @click="filtroActivo = institution"
       >
         <Chip
           :label="institution"
           class="px-3 py-1 justify-center font-normal text-[11px]"
-          :class="filtroActivo === institution ? 'bg-green-500 text-white' : ''"
+          :class="
+            filtroActivo === institution
+              ? 'bg-primary text-primary-foreground [&_.p-chip-icon]:text-primary-foreground'
+              : ''
+          "
         />
       </button>
     </div>
@@ -63,10 +79,10 @@ const certificacionesFiltradas = computed(() => {
         :href="certification.enlace"
         target="_blank"
         rel="noopener noreferrer"
+        class="w-full max-w-[25rem] rounded-xl focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Card
-          style="width: 25rem; overflow: hidden"
-          class="group flex h-full flex-col rounded-xl border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-green-500 hover:card-glow"
+          class="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-card p-4 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary hover:card-glow"
         >
           <template #title>
             <span class="text-lg"> {{ certification.nombre }} - {{ certification.anio }} </span>
@@ -77,7 +93,7 @@ const certificacionesFiltradas = computed(() => {
             </p>
           </template>
           <template #footer>
-            <div class="mt-3 text-xs text-primary text-green-500">
+            <div class="mt-3 text-xs text-primary">
               <span class="font-mono">{{ $t('cursos.verCertificado') }}</span>
               <span class="ml-1">-></span>
             </div>
@@ -85,7 +101,7 @@ const certificacionesFiltradas = computed(() => {
         </Card>
       </a>
     </div>
-  </div>
+  </section>
 </template>
 
 <style scoped></style>
