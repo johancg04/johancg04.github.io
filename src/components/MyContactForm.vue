@@ -69,7 +69,9 @@ const claseLabel = 'mb-2 block text-sm font-medium text-foreground'
             <span :class="profile.icon" class="text-lg"></span>
           </span>
           <span class="min-w-0 flex-1">
-            <span class="block text-sm font-semibold tracking-wide">{{ profile.name }}</span>
+            <span class="block text-sm font-semibold tracking-wide uppercase">{{
+              profile.name
+            }}</span>
             <span class="mt-0.5 block text-xs break-all text-muted-foreground">
               {{ profile.description }}
             </span>
@@ -168,25 +170,29 @@ const claseLabel = 'mb-2 block text-sm font-medium text-foreground'
             : $t('contacto.formulario.enviar')
         }}
       </button>
-      <p
-        v-if="estado === 'success'"
-        role="status"
-        class="mt-5 flex items-start gap-3 rounded-md border border-success/40 bg-success/10 p-3 text-sm text-foreground"
-      >
-        <span class="pi pi-check-circle mt-0.5 shrink-0 text-success" aria-hidden="true"></span>
-        <span>{{ $t('contacto.formulario.exito') }}</span>
-      </p>
-      <p
-        v-if="estado === 'error'"
-        role="alert"
-        class="mt-5 flex items-start gap-3 rounded-md border border-danger/40 bg-danger/10 p-3 text-sm text-foreground"
-      >
-        <span
-          class="pi pi-exclamation-circle mt-0.5 shrink-0 text-danger"
-          aria-hidden="true"
-        ></span>
-        <span>{{ $t('contacto.formulario.error') }}</span>
-      </p>
+      <!-- Regiones vivas siempre montadas: solo cambia su contenido. Si la región naciera ya con
+           el texto (v-if en el contenedor), los lectores de pantalla no siempre lo anuncian. -->
+      <div role="status">
+        <p
+          v-if="estado === 'success'"
+          class="mt-5 flex items-start gap-3 rounded-md border border-success/40 bg-success/10 p-3 text-sm text-foreground"
+        >
+          <span class="pi pi-check-circle mt-0.5 shrink-0 text-success" aria-hidden="true"></span>
+          <span>{{ $t('contacto.formulario.exito') }}</span>
+        </p>
+      </div>
+      <div role="alert">
+        <p
+          v-if="estado === 'error'"
+          class="mt-5 flex items-start gap-3 rounded-md border border-danger/40 bg-danger/10 p-3 text-sm text-foreground"
+        >
+          <span
+            class="pi pi-exclamation-circle mt-0.5 shrink-0 text-danger"
+            aria-hidden="true"
+          ></span>
+          <span>{{ $t('contacto.formulario.error') }}</span>
+        </p>
+      </div>
     </form>
   </section>
 </template>

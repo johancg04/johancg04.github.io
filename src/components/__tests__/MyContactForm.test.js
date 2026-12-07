@@ -43,8 +43,11 @@ function montar() {
 
 const t = (clave) => i18n.global.t(clave)
 const boton = () => wrapper.find('button[type="submit"]')
-const exito = () => wrapper.find('[role="status"]')
-const error = () => wrapper.find('[role="alert"]')
+// Las regiones vivas están siempre montadas; el mensaje es el <p> que aparece dentro.
+const regionExito = () => wrapper.find('[role="status"]')
+const regionError = () => wrapper.find('[role="alert"]')
+const exito = () => wrapper.find('[role="status"] p')
+const error = () => wrapper.find('[role="alert"] p')
 
 async function llenarYEnviar({ empresa = '' } = {}) {
   await wrapper.find('#first_name').setValue('Ana')
@@ -76,6 +79,12 @@ describe('MyContactForm', () => {
 
   it('idle: sin mensajes y con el botón habilitado', () => {
     montar()
+
+    // Regiones vivas montadas desde el inicio y vacías, para que el lector anuncie el cambio.
+    expect(regionExito().exists()).toBe(true)
+    expect(regionExito().text()).toBe('')
+    expect(regionError().exists()).toBe(true)
+    expect(regionError().text()).toBe('')
 
     expect(exito().exists()).toBe(false)
     expect(error().exists()).toBe(false)

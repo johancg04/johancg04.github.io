@@ -360,27 +360,27 @@
   ],
   "redes": [
     {
-      "name": "GITHUB",
+      "name": "GitHub",
       "description": "github.com/johancg04",
       "link": "https://github.com/johancg04",
       "icon": "pi pi-github"
     },
     {
-      "name": "LINKEDIN",
+      "name": "LinkedIn",
       "description": "linkedin.com/in/johan-alexis-contreras-granados-abb06b341/",
       "link": "https://www.linkedin.com/in/johan-alexis-contreras-granados-abb06b341/",
       "icon": "pi pi-linkedin"
     },
     {
-      "name": "INSTAGRAM",
+      "name": "Instagram",
       "description": "@johancontreras2004",
       "link": "https://www.instagram.com/johancontreras2004/",
       "icon": "pi pi-instagram"
     },
     {
       "name": {
-        "es": "CORREO",
-        "en": "EMAIL"
+        "es": "Correo",
+        "en": "Email"
       },
       "description": "j.contreras.granados.04@gmail.com",
       "link": "mailto:j.contreras.granados.04@gmail.com",
