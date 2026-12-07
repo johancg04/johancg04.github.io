@@ -171,9 +171,9 @@ const claseLabel = 'mb-2 block text-sm font-medium text-foreground'
       <p
         v-if="estado === 'success'"
         role="status"
-        class="mt-5 flex items-start gap-3 rounded-md border border-primary/40 bg-primary/10 p-3 text-sm text-foreground"
+        class="mt-5 flex items-start gap-3 rounded-md border border-success/40 bg-success/10 p-3 text-sm text-foreground"
       >
-        <span class="pi pi-check-circle mt-0.5 shrink-0 text-primary" aria-hidden="true"></span>
+        <span class="pi pi-check-circle mt-0.5 shrink-0 text-success" aria-hidden="true"></span>
         <span>{{ $t('contacto.formulario.exito') }}</span>
       </p>
       <p
