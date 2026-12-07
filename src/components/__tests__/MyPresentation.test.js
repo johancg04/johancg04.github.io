@@ -48,7 +48,11 @@ describe('MyPresentation', () => {
     expect(cv.attributes('href')).toBe(fixture.perfil.cv)
     expect(cv.attributes('target')).toBe('_blank')
     expect(cv.attributes('rel')).toBe('noopener noreferrer')
-    expect(cv.text()).toBe(t('presentacion.botonesPresentation.descargarCV'))
+    // Texto visible + aviso de pestaña nueva solo para lectores de pantalla.
+    expect(cv.text()).toBe(
+      `${t('presentacion.botonesPresentation.descargarCV')} ${t('presentacion.nuevaPestana')}`,
+    )
+    expect(cv.find('.sr-only').text()).toBe(t('presentacion.nuevaPestana'))
   })
 
   it('oculta el botón de CV si perfil.cv está vacío', () => {
