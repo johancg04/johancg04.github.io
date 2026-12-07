@@ -1,16 +1,28 @@
 {
   "perfil": {
     "nombre": "Johan Alexis Contreras Granados",
-    "ubicacion": { "es": "Lima, Perú", "en": "Lima, Peru" },
+    "ubicacion": {
+      "es": "Lima, Perú",
+      "en": "Lima, Peru"
+    },
     "correo": "j.contreras.granados.04@gmail.com",
     "habilidades": [
       "Python",
       "C++",
-      { "es": "Algoritmos", "en": "Algorithms" },
-      { "es": "POO", "en": "OOP" },
+      {
+        "es": "Algoritmos",
+        "en": "Algorithms"
+      },
+      {
+        "es": "POO",
+        "en": "OOP"
+      },
       "HTML / CSS",
       "Web Scraping",
-      { "es": "Desarrollo Web", "en": "Web Development" },
+      {
+        "es": "Desarrollo Web",
+        "en": "Web Development"
+      },
       "Vue / Angular",
       "SQL / MongoDB",
       "Docker"
@@ -27,7 +39,10 @@
       "enlace": "https://github.com/axiora-upc"
     },
     {
-      "nombre": { "es": "Mi web", "en": "My Website" },
+      "nombre": {
+        "es": "Mi web",
+        "en": "My Website"
+      },
       "descripcion": {
         "es": "Este sitio web presenta mi perfil como estudiante de Ingeniería de Software, donde comparto mi formación académica, habilidades técnicas, proyectos desarrollados y los conocimientos que he adquirido durante mi proceso de aprendizaje.",
         "en": "This website presents my profile as a Software Engineering student, where I share my academic background, technical skills, the projects I have built, and the knowledge I have gained throughout my learning journey."
@@ -39,15 +54,21 @@
   "trayectoria": [
     {
       "year": 2023,
-      "title": { "es": "Primeros pasos en programación", "en": "First steps in programming" },
+      "title": {
+        "es": "Inicio en la UPC y primeros pasos en programación",
+        "en": "Starting at UPC and first steps in programming"
+      },
       "description": {
-        "es": "Fundamentos de Python en la UNI y desarrollo web con Python en la PUCP.",
-        "en": "Python fundamentals at UNI and web development with Python at PUCP."
+        "es": "Ingresé a Ingeniería de Software en la UPC. Fundamentos de Python en la UNI y desarrollo web con Python y Django en la PUCP.",
+        "en": "Started Software Engineering at UPC. Python fundamentals at UNI and web development with Python and Django at PUCP."
       }
     },
     {
       "year": 2024,
-      "title": { "es": "Bases del desarrollo web y C++", "en": "Web development basics and C++" },
+      "title": {
+        "es": "Bases del desarrollo web y C++",
+        "en": "Web development basics and C++"
+      },
       "description": {
         "es": "HTML, CSS y C++ básico; primeros proyectos personales publicados.",
         "en": "HTML, CSS, and basic C++; published my first personal projects."
@@ -56,20 +77,23 @@
     {
       "year": 2025,
       "title": {
-        "es": "Algoritmos, estructuras de datos y POO",
-        "en": "Algorithms, data structures, and OOP"
+        "es": "Algoritmos, backend y metodologías ágiles",
+        "en": "Algorithms, backend, and agile methods"
       },
       "description": {
-        "es": "Cursos de algoritmos y estructuras de datos (nivel básico y avanzado) en la UNI, POO, web scraping y un curso de Coursera (University of Michigan).",
-        "en": "Basic and advanced algorithms and data structures courses at UNI, OOP, web scraping, and a Coursera course (University of Michigan)."
+        "es": "Cursos de algoritmos y estructuras de datos (nivel básico y avanzado) y POO en la UNI, web scraping en la PUCP y la especialización Python for Everybody (University of Michigan). Desarrollé el backend del proyecto Envíos API con Python y PostgreSQL y obtuve la certificación Scrum Fundamentals.",
+        "en": "Basic and advanced algorithms and data structures and OOP courses at UNI, web scraping at PUCP, and the Python for Everybody specialization (University of Michigan). Built the backend of the Envíos API project with Python and PostgreSQL and earned the Scrum Fundamentals certification."
       }
     },
     {
       "year": 2026,
-      "title": { "es": "Ingeniería de Software en la UPC", "en": "Software Engineering at UPC" },
+      "title": {
+        "es": "Trabajando como practicante de IA",
+        "en": "Working as an AI intern"
+      },
       "description": {
-        "es": "Enfocado en backend, datos y buenas prácticas de ingeniería; abierto a prácticas.",
-        "en": "Focused on backend, data, and engineering best practices; open to internships."
+        "es": "Actualmente trabajo como practicante de Inteligencia Artificial en el área de I+D de Liderman (desde septiembre), desarrollando plataformas internas con Vue, Angular, Python, Fastify y Docker. Antes, frontend con Angular y TypeScript en el proyecto Spot Go. Cursos de IA generativa (IBM), bases de datos y SQL (University of Colorado Boulder), y Linux y Docker (UNI). Sexto ciclo en la UPC.",
+        "en": "I currently work as an Artificial Intelligence intern in the R&D area at Liderman (since September), building internal platforms with Vue, Angular, Python, Fastify, and Docker. Before that, frontend work with Angular and TypeScript on the Spot Go project. Courses in generative AI (IBM), databases and SQL (University of Colorado Boulder), and Linux and Docker (UNI). Sixth term at UPC."
       }
     }
   ],
@@ -102,7 +126,10 @@
       "anio": 2025
     },
     {
-      "nombre": { "es": "C++ Básico", "en": "C++ Basics" },
+      "nombre": {
+        "es": "C++ Básico",
+        "en": "C++ Basics"
+      },
       "institucion": "Platzi",
       "enlace": "https://drive.google.com/file/d/1m__JAOrBuzCTglMYpsjHP3u9WDD4z83Z/view?usp=sharing",
       "anio": 2024
@@ -117,13 +144,19 @@
       "anio": 2024
     },
     {
-      "nombre": { "es": "Desarrollo Web con Python", "en": "Web Development with Python" },
+      "nombre": {
+        "es": "Desarrollo Web con Python",
+        "en": "Web Development with Python"
+      },
       "institucion": "Pontificia Universidad Católica del Perú",
       "enlace": "https://drive.google.com/file/d/1mYDyqWqCBN1cfIjxiWycfbNPC_qjays5/view?usp=sharing",
       "anio": 2023
     },
     {
-      "nombre": { "es": "Web Scraping con Python", "en": "Web Scraping with Python" },
+      "nombre": {
+        "es": "Web Scraping con Python",
+        "en": "Web Scraping with Python"
+      },
       "institucion": "Pontificia Universidad Católica del Perú",
       "enlace": "https://drive.google.com/file/d/1e-c1VCjp_Un5CVM-OTIfuc0Z1FtqDBHE/view?usp=sharing",
       "anio": 2025
@@ -167,7 +200,10 @@
       "icon": "pi pi-instagram"
     },
     {
-      "name": { "es": "CORREO", "en": "EMAIL" },
+      "name": {
+        "es": "CORREO",
+        "en": "EMAIL"
+      },
       "description": "j.contreras.granados.04@gmail.com",
       "link": "mailto:j.contreras.granados.04@gmail.com",
       "icon": "pi pi-envelope"
