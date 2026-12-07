@@ -60,7 +60,7 @@ function labelBoton(button) {
 </script>
 
 <template>
-  <Toolbar style="padding: 1rem 1rem 1rem 1rem">
+  <Toolbar class="p-4">
     <template #start>
       <div class="inline-flex">
         <span
@@ -79,14 +79,14 @@ function labelBoton(button) {
           :label="$t(button.key)"
           text
           plain
-          class="rounded-md px-3 py-1.5 font-mono text-xs text-muted-foreground transitions-colors hover:bg-gray-200 hover:text-foreground focus:outline-none focus:ring-0"
+          class="rounded-md px-3 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring"
           @click="scrollToSection(button.target)"
         />
       </div>
     </template>
 
     <template #end>
-      <div class="flex align-items-center gap-2">
+      <div class="flex items-center gap-2">
         <Button
           v-for="button in labelButtonToolbarEnd"
           :key="button.id"
@@ -94,7 +94,7 @@ function labelBoton(button) {
           :label="labelBoton(button)"
           severity="contrast"
           size="small"
-          class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed bg-background shadow-sm hover:bg-accent hover:text-accent-foreground hover:bg-blue-400 hover:text-white h-8 px-2 sm:px-3 rounded-full font-mono text-xs"
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer transition-colors focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed border border-border bg-background text-foreground shadow-sm hover:border-primary hover:bg-accent hover:text-accent-foreground h-8 px-2 sm:px-3 rounded-full font-mono text-xs"
           @click="button.command && button.command()"
         ></Button>
       </div>
