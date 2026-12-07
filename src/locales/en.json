@@ -41,8 +41,7 @@
     "filtros": "Filter certifications",
     "verMas": "Show more",
     "verMenos": "Show less",
-    "mostrando": "Showing",
-    "de": "of"
+    "mostrando": "Showing {visibles} of {total}"
   },
   "contacto": {
     "titulo": "Contact me",

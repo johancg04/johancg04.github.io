@@ -40,9 +40,8 @@ function montar() {
   return wrapper
 }
 
-const t = (clave) => i18n.global.t(clave)
-const mostrando = (visibles, total) =>
-  `${t('cursos.mostrando')} ${visibles} ${t('cursos.de')} ${total}`
+const t = (clave, params) => i18n.global.t(clave, params ?? {})
+const mostrando = (visibles, total) => t('cursos.mostrando', { visibles, total })
 const tarjetas = () => wrapper.findAll('ul a')
 const contador = () => wrapper.find('[aria-live="polite"]')
 const filtro = (texto) =>

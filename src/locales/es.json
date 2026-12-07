@@ -41,8 +41,7 @@
     "filtros": "Filtrar certificaciones",
     "verMas": "Ver más",
     "verMenos": "Ver menos",
-    "mostrando": "Mostrando",
-    "de": "de"
+    "mostrando": "Mostrando {visibles} de {total}"
   },
   "contacto": {
     "titulo": "Contáctame",

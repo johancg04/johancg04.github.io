@@ -34,10 +34,8 @@ watch(filtroActivo, () => (limite.value = PASO))
 const total = computed(() => certificacionesFiltradas.value.length)
 const visibles = computed(() => certificacionesFiltradas.value.slice(0, limite.value))
 const hayMas = computed(() => limite.value < total.value)
-// "Mostrando X de Y" con claves sin parámetros (la prueba de integridad de los locales
-// solo admite el parámetro {correo}).
-const contador = computed(
-  () => `${t('cursos.mostrando')} ${visibles.value.length} ${t('cursos.de')} ${total.value}`,
+const contador = computed(() =>
+  t('cursos.mostrando', { visibles: visibles.value.length, total: total.value }),
 )
 const puedeVerMenos = computed(() => limite.value > PASO && total.value > PASO)
 

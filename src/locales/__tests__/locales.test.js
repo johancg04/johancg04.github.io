@@ -3,7 +3,10 @@ import { createI18n } from 'vue-i18n'
 import es from '@/locales/es.json'
 import en from '@/locales/en.json'
 
-const PARAMS = { correo: 'x' }
+// Valor de prueba para cualquier parámetro con nombre ({correo}, {total}...).
+const VALOR = 'x'
+const parametros = (crudo) =>
+  Object.fromEntries([...crudo.matchAll(/\{(\w+)\}/g)].map(([, nombre]) => [nombre, VALOR]))
 
 // Lista [clave, valor] de todas las hojas del objeto de mensajes.
 function hojas(obj, prefijo = '') {
@@ -15,9 +18,9 @@ function hojas(obj, prefijo = '') {
 
 const claves = (obj) => hojas(obj).map(([clave]) => clave)
 
-// Texto que debería producir t(): literales {'x'} resueltos y {correo} sustituido.
+// Texto que debería producir t(): literales {'x'} resueltos y parámetros {nombre} sustituidos.
 const textoEsperado = (crudo) =>
-  crudo.replace(/\{'([^']*)'\}|\{correo\}/g, (_, literal) => literal ?? PARAMS.correo)
+  crudo.replace(/\{'([^']*)'\}|\{\w+\}/g, (_, literal) => literal ?? VALOR)
 
 // Traduce cada hoja y devuelve la lista de problemas encontrados (vacía si todo está bien).
 function problemas(messages, locale) {
@@ -42,7 +45,7 @@ function problemas(messages, locale) {
       error.mockClear()
       let salida
       try {
-        salida = i18n.global.t(clave, PARAMS)
+        salida = i18n.global.t(clave, parametros(crudo))
       } catch (e) {
         encontrados.push(`${id}: t() lanzó "${e.message.split('\n')[0]}"`)
         continue
