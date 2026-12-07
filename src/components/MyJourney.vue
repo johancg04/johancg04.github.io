@@ -5,12 +5,16 @@ const { trayectoria } = usePortfolio()
 </script>
 
 <template>
-  <section id="trayectoria" class="section-container section-anchor pt-5 pb-5">
-    <h2 class="section-title pb-7">
+  <section
+    id="trayectoria"
+    aria-labelledby="trayectoria-titulo"
+    class="section-container section-anchor pb-12"
+  >
+    <h2 id="trayectoria-titulo" tabindex="-1" class="section-title focus:outline-none">
       {{ $t('trayectoria.titulo') }}
     </h2>
     <!-- Línea de tiempo: el borde izquierdo es la línea y cada punto se alinea con el año -->
-    <div class="mx-auto max-w-3xl ps-1.5">
+    <div class="mt-4 max-w-3xl ps-1.5">
       <ol class="space-y-8 border-s-2 border-primary/40 pb-2">
         <li v-for="journey in trayectoria" :key="journey.year" class="relative ps-6 sm:ps-8">
           <span

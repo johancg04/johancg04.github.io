@@ -94,6 +94,39 @@ describe('MyToolbar', () => {
     expect(botonMenu().attributes('aria-expanded')).toBe('false')
   })
 
+  it('al elegir una sección en el menú, el foco pasa a su h2 y no al botón', async () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      '<section id="proyectos"><h2 id="proyectos-titulo" tabindex="-1">P</h2></section>',
+    )
+    montar()
+    await botonMenu().trigger('click')
+    await flushPromises()
+
+    dialogo().querySelector('nav a[href="#proyectos"]').click()
+    await flushPromises()
+    await new Promise((r) => setTimeout(r, 50))
+
+    expect(scroll).toHaveBeenCalled()
+    expect(document.activeElement?.id).toBe('proyectos-titulo')
+    delete Element.prototype.scrollIntoView
+  })
+
+  it('al cerrar el menú con Escape, el foco vuelve al botón de menú', async () => {
+    montar()
+    await botonMenu().trigger('click')
+    await flushPromises()
+    await new Promise((r) => setTimeout(r, 50))
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { code: 'Escape', key: 'Escape' }))
+    await flushPromises()
+    await new Promise((r) => setTimeout(r, 50))
+
+    expect(document.activeElement).toBe(botonMenu().element)
+  })
+
   it('enlaza el CV en una pestaña nueva con etiqueta accesible', () => {
     montar()
     const cv = wrapper.find('a[href="https://example.com/cv.pdf"]')

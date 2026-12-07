@@ -86,6 +86,30 @@ describe('MyCoursesCertifications', () => {
     expect(tarjetas()).toHaveLength(6)
   })
 
+  it('"Ver menos" lleva la sección a la vista y deja el foco en "Ver más"', async () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    montar()
+    await filtro(t('cursos.todas')).trigger('click')
+    await botonTexto(t('cursos.verMas')).trigger('click')
+
+    await botonTexto(t('cursos.verMenos')).trigger('click')
+    await new Promise((r) => setTimeout(r))
+
+    expect(tarjetas()).toHaveLength(6)
+    expect(scroll).toHaveBeenCalledTimes(1)
+    expect(scroll.mock.contexts[0]).toBe(wrapper.find('section').element)
+    expect(document.activeElement).toBe(botonTexto(t('cursos.verMas')).element)
+    delete Element.prototype.scrollIntoView
+  })
+
+  it('la sección se nombra con su h2, que puede recibir el foco', () => {
+    montar()
+    const h2 = wrapper.find('h2')
+    expect(wrapper.find('section').attributes('aria-labelledby')).toBe(h2.attributes('id'))
+    expect(h2.attributes('tabindex')).toBe('-1')
+  })
+
   it('cambiar de filtro reinicia el límite', async () => {
     montar()
     await filtro(t('cursos.todas')).trigger('click')

@@ -39,7 +39,16 @@ const contador = computed(() =>
 )
 const puedeVerMenos = computed(() => limite.value > PASO && total.value > PASO)
 
+// Tarjeta con un solo padding (el del cuerpo de PrimeVue va a 0), igual que en proyectos.
+const cardPt = {
+  body: { class: 'flex flex-1 flex-col p-0' },
+  content: { class: 'flex-1' },
+}
+
 const grilla = ref(null)
+const seccion = ref(null)
+const botonVerMas = ref(null)
+const contadorEl = ref(null)
 
 // Al revelar más tarjetas, el foco pasa a la primera nueva para que teclado y lector sigan el hilo.
 async function verMas() {
@@ -49,14 +58,26 @@ async function verMas() {
   grilla.value?.querySelectorAll('a')[primeraNueva]?.focus()
 }
 
-function verMenos() {
+// Al ocultar tarjetas, la sección vuelve a la vista y el foco pasa a "Ver más" (o al contador),
+// para no dejarlo en <body> ni el scroll en otra sección.
+async function verMenos() {
   limite.value = PASO
+  await nextTick()
+  const reducido = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  seccion.value?.scrollIntoView?.({ behavior: reducido ? 'auto' : 'smooth', block: 'start' })
+  const destino = botonVerMas.value?.$el ?? contadorEl.value
+  destino?.focus({ preventScroll: true })
 }
 </script>
 
 <template>
-  <section id="cursos" class="section-container section-anchor pb-12">
-    <h2 class="section-title">
+  <section
+    id="cursos"
+    ref="seccion"
+    aria-labelledby="cursos-titulo"
+    class="section-container section-anchor pb-12"
+  >
+    <h2 id="cursos-titulo" tabindex="-1" class="section-title focus:outline-none">
       {{ $t('cursos.titulo') }}
     </h2>
 
@@ -100,7 +121,8 @@ function verMenos() {
           class="block h-full rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
         >
           <Card
-            class="group flex h-full flex-col rounded-xl border border-border bg-card p-4 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary hover:card-glow [&_.p-card-body]:flex-1 [&_.p-card-content]:flex-1"
+            :pt="cardPt"
+            class="group flex h-full flex-col rounded-xl border border-border bg-card p-5 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary hover:card-glow sm:p-6"
           >
             <template #title>
               <h3 class="text-lg leading-snug font-semibold break-words">
@@ -116,9 +138,10 @@ function verMenos() {
               </p>
             </template>
             <template #footer>
-              <div class="mt-3 text-xs text-primary">
+              <div class="mt-3 inline-flex items-center gap-1.5 text-xs text-primary">
                 <span class="font-mono">{{ $t('cursos.verCertificado') }}</span>
-                <span class="ml-1" aria-hidden="true">-></span>
+                <span class="pi pi-arrow-right text-xs" aria-hidden="true"></span>
+                <span class="sr-only">{{ $t('cursos.nuevaPestana') }}</span>
               </div>
             </template>
           </Card>
@@ -127,12 +150,18 @@ function verMenos() {
     </ul>
 
     <div class="mt-6 flex flex-col items-center gap-3">
-      <p class="text-sm text-muted-foreground" aria-live="polite">
+      <p
+        ref="contadorEl"
+        tabindex="-1"
+        class="text-sm text-muted-foreground focus:outline-none"
+        aria-live="polite"
+      >
         {{ contador }}
       </p>
       <div v-if="hayMas || puedeVerMenos" class="flex flex-wrap justify-center gap-3">
         <Button
           v-if="hayMas"
+          ref="botonVerMas"
           :label="t('cursos.verMas')"
           icon="pi pi-chevron-down"
           severity="secondary"

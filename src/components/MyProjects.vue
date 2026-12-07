@@ -4,15 +4,20 @@ import { usePortfolio } from '@/composables/usePortfolio'
 const { proyectos } = usePortfolio()
 
 // El cuerpo de la tarjeta crece para que el pie quede abajo y las alturas coincidan por fila.
+// Un solo padding: el de la tarjeta (el cuerpo de PrimeVue va sin padding).
 const cardPt = {
-  body: { class: 'flex flex-1 flex-col' },
+  body: { class: 'flex flex-1 flex-col p-0' },
   content: { class: 'flex-1' },
 }
 </script>
 
 <template>
-  <section id="proyectos" class="section-container section-anchor pb-4">
-    <h2 class="section-title">
+  <section
+    id="proyectos"
+    aria-labelledby="proyectos-titulo"
+    class="section-container section-anchor pb-12"
+  >
+    <h2 id="proyectos-titulo" tabindex="-1" class="section-title focus:outline-none">
       {{ $t('proyectos.titulo') }}
     </h2>
     <p class="max-w-2xl text-sm text-muted-foreground">{{ $t('proyectos.enunciado') }}</p>
@@ -27,10 +32,10 @@ const cardPt = {
       >
         <Card
           :pt="cardPt"
-          class="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-card p-4 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:card-glow sm:p-5"
+          class="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-card p-5 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:card-glow sm:p-6"
         >
           <template #title>
-            <span class="wrap-break-word">{{ proyecto.nombre }}</span>
+            <h3 class="wrap-break-word">{{ proyecto.nombre }}</h3>
           </template>
           <template #content>
             <p class="mt-2 text-sm wrap-break-word text-muted-foreground">
@@ -48,6 +53,7 @@ const cardPt = {
             >
               {{ $t('proyectos.verRepositorio') }}
               <span class="pi pi-arrow-right text-xs" aria-hidden="true"></span>
+              <span class="sr-only">{{ $t('proyectos.nuevaPestana') }}</span>
             </div>
           </template>
         </Card>

@@ -41,13 +41,17 @@ const esExterno = (link) => /^https?:/.test(link)
 
 // Clases comunes de los campos: mismo fondo y borde en input y textarea, alto mínimo de 44 px.
 const claseCampo =
-  'block min-h-11 w-full rounded-md border border-border bg-background px-3 py-2.5 text-base text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring sm:text-sm'
+  'block min-h-11 w-full rounded-md border border-input bg-background px-3 py-2.5 text-base text-foreground shadow-xs transition-colors placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring sm:text-sm'
 const claseLabel = 'mb-2 block text-sm font-medium text-foreground'
 </script>
 
 <template>
-  <section id="contacto" class="section-container section-anchor mb-15 pb-4">
-    <h2 class="section-title">
+  <section
+    id="contacto"
+    aria-labelledby="contacto-titulo"
+    class="section-container section-anchor pb-16"
+  >
+    <h2 id="contacto-titulo" tabindex="-1" class="section-title focus:outline-none">
       {{ $t('contacto.titulo') }}
     </h2>
     <p class="text-sm text-muted-foreground">
@@ -92,7 +96,10 @@ const claseLabel = 'mb-2 block text-sm font-medium text-foreground'
       aria-labelledby="contacto-form-titulo"
       @submit.prevent="enviar"
     >
-      <h3 id="contacto-form-titulo" class="mb-6 font-mono text-sm font-semibold tracking-wider">
+      <h3
+        id="contacto-form-titulo"
+        class="mb-6 font-mono text-sm font-semibold tracking-wider uppercase"
+      >
         {{ $t('contacto.formulario.titulo') }}
       </h3>
       <div class="mb-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
