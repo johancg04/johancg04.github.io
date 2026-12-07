@@ -12,7 +12,7 @@ useSeo()
 </script>
 
 <template>
-  <header class="sticky top-0 z-50">
+  <header class="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
     <MyToolbar />
   </header>
 

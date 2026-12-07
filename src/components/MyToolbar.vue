@@ -1,28 +1,30 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
+import Drawer from 'primevue/drawer'
+import { usePortfolio } from '@/composables/usePortfolio'
 
 const { t, locale } = useI18n()
+const { perfil } = usePortfolio()
 
-function toggleLanguage() {
-  locale.value = locale.value === 'es' ? 'en' : 'es'
-  localStorage.setItem('locale', locale.value)
-}
+const MENU_ID = 'menu-movil'
 
-const labelButtonToolbarCenter = [
+const secciones = [
   { key: 'nav.proyectos', target: 'proyectos' },
   { key: 'nav.trayectoria', target: 'trayectoria' },
   { key: 'nav.cursos', target: 'cursos' },
   { key: 'nav.contacto', target: 'contacto' },
 ]
 
-function scrollToSection(target) {
-  document.getElementById(target)?.scrollIntoView({
-    behavior: 'smooth',
-    block: 'start',
-  })
+const cv = computed(() => perfil.value.cv)
+
+// Idioma: se guarda en localStorage ('locale'); i18n.js lo lee al iniciar.
+function toggleLanguage() {
+  locale.value = locale.value === 'es' ? 'en' : 'es'
+  localStorage.setItem('locale', locale.value)
 }
 
+// Tema: clase "dark" en <html> y preferencia en localStorage ('darkMode').
 const isDarkMode = ref(false)
 
 function applyTheme(dark) {
@@ -35,71 +37,257 @@ function toggleDarkMode() {
   localStorage.setItem('darkMode', isDarkMode.value ? '1' : '0')
 }
 
+const temaIcono = computed(() => (isDarkMode.value ? 'pi pi-sun' : 'pi pi-moon'))
+const temaLabel = computed(() => (isDarkMode.value ? t('botones.claro') : t('botones.oscuro')))
+const temaAria = computed(() =>
+  isDarkMode.value ? t('botones.temaClaroAria') : t('botones.temaOscuroAria'),
+)
+
+// Navegación: scrollIntoView respeta el scroll-margin-top de .section-anchor.
+function comportamientoScroll() {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+}
+
+function scrollToSection(target) {
+  document.getElementById(target)?.scrollIntoView({
+    behavior: comportamientoScroll(),
+    block: 'start',
+  })
+}
+
+function irAlInicio() {
+  window.scrollTo({ top: 0, behavior: comportamientoScroll() })
+}
+
+// Menú móvil (Drawer): el foco vuelve al botón que lo abrió al cerrarse.
+const menuAbierto = ref(false)
+const botonMenu = ref(null)
+
+function abrirMenu() {
+  menuAbierto.value = true
+}
+
+function cerrarMenu() {
+  menuAbierto.value = false
+}
+
+function devolverFoco() {
+  const el = botonMenu.value?.$el ?? botonMenu.value
+  el?.focus({ preventScroll: true })
+}
+
+function elegirSeccion(target) {
+  cerrarMenu()
+  scrollToSection(target)
+}
+
+// Al pasar a escritorio con el menú abierto, se cierra.
+let mqEscritorio = null
+function alCambiarAncho(e) {
+  if (e.matches) cerrarMenu()
+}
+
+// Sección activa: la primera (en orden) que cruza la franja superior de la ventana.
+// La franja empieza bajo la cabecera y el scroll-margin, para no marcar la sección anterior.
+const seccionActiva = ref('')
+const visibles = new Set()
+let observer = null
+
+function observarSecciones() {
+  if (!('IntersectionObserver' in window)) return
+  observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visibles.add(entry.target.id)
+        else visibles.delete(entry.target.id)
+      }
+      seccionActiva.value = secciones.find((s) => visibles.has(s.target))?.target ?? ''
+    },
+    { rootMargin: '-96px 0px -55% 0px' },
+  )
+  for (const { target } of secciones) {
+    const el = document.getElementById(target)
+    if (el) observer.observe(el)
+  }
+}
+
 onMounted(() => {
   isDarkMode.value = localStorage.getItem('darkMode') === '1'
   applyTheme(isDarkMode.value)
+
+  observarSecciones()
+
+  mqEscritorio = window.matchMedia?.('(min-width: 768px)') ?? null
+  mqEscritorio?.addEventListener('change', alCambiarAncho)
 })
 
-const labelButtonToolbarEnd = [
-  { id: 'cv', icon: 'pi pi-download' },
-  { id: 'lang', icon: 'pi pi-language', command: toggleLanguage },
-  { id: 'theme', icon: 'pi pi-moon', command: toggleDarkMode },
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  observer = null
+  mqEscritorio?.removeEventListener('change', alCambiarAncho)
+})
+
+const claseFoco =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+
+const claseEnlace = (target) => [
+  'rounded-md font-mono text-xs transition-colors hover:bg-accent hover:text-accent-foreground',
+  claseFoco,
+  seccionActiva.value === target ? 'bg-accent text-primary' : 'text-muted-foreground',
 ]
 
-function iconoBoton(button) {
-  if (button.id === 'theme') return isDarkMode.value ? 'pi pi-sun' : 'pi pi-moon'
-  return button.icon
-}
-
-function labelBoton(button) {
-  if (button.id === 'cv') return t('botones.cv')
-  if (button.id === 'lang') return locale.value === 'es' ? 'EN' : 'ES'
-  if (button.id === 'theme') return isDarkMode.value ? t('botones.claro') : t('botones.oscuro')
-  return ''
-}
+const claseAccion = [
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border bg-background font-mono text-xs font-medium text-foreground shadow-sm transition-colors hover:border-primary hover:bg-accent hover:text-accent-foreground',
+  claseFoco,
+]
 </script>
 
 <template>
-  <Toolbar class="p-4">
-    <template #start>
-      <div class="inline-flex">
-        <span
-          class="inline-flex items-center gap-2 font-mono text-sm font-semibold text-foreground"
+  <div
+    class="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:px-6 md:h-16 lg:gap-4 lg:px-8"
+  >
+    <a
+      href="#"
+      :aria-label="$t('nav.inicio')"
+      :class="[
+        'inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md font-mono text-sm font-semibold text-foreground',
+        claseFoco,
+      ]"
+      @click.prevent="irAlInicio"
+    >
+      <img src="/johan-dev-logo.png" alt="" class="h-7 w-auto" />
+      <span class="md:max-lg:sr-only">{{ $t('nav.marca') }}</span>
+    </a>
+
+    <!-- Escritorio: enlaces y acciones en una fila -->
+    <nav :aria-label="$t('nav.etiqueta')" class="hidden md:block">
+      <ul class="flex items-center gap-0.5 lg:gap-1">
+        <li v-for="seccion in secciones" :key="seccion.target">
+          <a
+            :href="`#${seccion.target}`"
+            :aria-current="seccionActiva === seccion.target ? 'true' : undefined"
+            :class="[
+              claseEnlace(seccion.target),
+              'inline-flex h-9 items-center whitespace-nowrap px-2 lg:px-3',
+            ]"
+            @click.prevent="scrollToSection(seccion.target)"
+          >
+            {{ $t(seccion.key) }}
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="hidden shrink-0 items-center gap-2 md:flex">
+      <a
+        v-if="cv"
+        :href="cv"
+        target="_blank"
+        rel="noopener noreferrer"
+        :aria-label="$t('botones.cvAria')"
+        :class="[claseAccion, 'h-9 min-w-9 px-2.5 lg:px-3']"
+      >
+        <i class="pi pi-download" aria-hidden="true" />
+        <span class="md:max-lg:sr-only">{{ $t('botones.cv') }}</span>
+      </a>
+      <Button
+        unstyled
+        :aria-label="$t('botones.idiomaAria')"
+        :class="[claseAccion, 'h-9 min-w-9 cursor-pointer px-2.5 lg:px-3']"
+        @click="toggleLanguage"
+      >
+        <i class="pi pi-language" aria-hidden="true" />
+        <span class="md:max-lg:sr-only">{{ $t('botones.idioma') }}</span>
+      </Button>
+      <Button
+        unstyled
+        :aria-label="temaAria"
+        :class="[claseAccion, 'h-9 min-w-9 cursor-pointer px-2.5 lg:px-3']"
+        @click="toggleDarkMode"
+      >
+        <i :class="temaIcono" aria-hidden="true" />
+        <span class="md:max-lg:sr-only">{{ temaLabel }}</span>
+      </Button>
+    </div>
+
+    <!-- Móvil: botón hamburguesa que abre el Drawer -->
+    <Button
+      ref="botonMenu"
+      unstyled
+      :aria-label="$t('nav.abrirMenu')"
+      :aria-expanded="menuAbierto ? 'true' : 'false'"
+      :aria-controls="MENU_ID"
+      aria-haspopup="dialog"
+      :class="[
+        'inline-flex size-11 cursor-pointer items-center justify-center rounded-md text-foreground transition-colors hover:bg-accent md:hidden',
+        claseFoco,
+      ]"
+      @click="abrirMenu"
+    >
+      <i class="pi pi-bars text-lg" aria-hidden="true" />
+    </Button>
+
+    <Drawer
+      :id="MENU_ID"
+      v-model:visible="menuAbierto"
+      position="right"
+      :header="$t('nav.menu')"
+      :aria-label="$t('nav.menu')"
+      :close-button-props="{
+        severity: 'secondary',
+        text: true,
+        rounded: true,
+        'aria-label': $t('nav.cerrarMenu'),
+      }"
+      class="w-80 max-w-[85vw] border-l border-border bg-background text-foreground"
+      @after-hide="devolverFoco"
+    >
+      <nav :aria-label="$t('nav.etiqueta')">
+        <ul class="flex flex-col gap-1">
+          <li v-for="seccion in secciones" :key="seccion.target">
+            <a
+              :href="`#${seccion.target}`"
+              :aria-current="seccionActiva === seccion.target ? 'true' : undefined"
+              :class="[claseEnlace(seccion.target), 'flex min-h-11 items-center px-3 text-sm']"
+              @click.prevent="elegirSeccion(seccion.target)"
+            >
+              {{ $t(seccion.key) }}
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="mt-6 flex flex-wrap gap-2 border-t border-border pt-6">
+        <a
+          v-if="cv"
+          :href="cv"
+          target="_blank"
+          rel="noopener noreferrer"
+          :aria-label="$t('botones.cvAria')"
+          :class="[claseAccion, 'min-h-11 px-4']"
         >
-          <img src="/johan-dev-logo.png" alt="Johan.Dev" class="h-7 w-auto" />
-          Johan.Dev
-        </span>
-      </div>
-    </template>
-    <template #center>
-      <div class="flex flex-wrap items-center justify-center gap-2">
+          <i class="pi pi-download" aria-hidden="true" />
+          {{ $t('botones.cv') }}
+        </a>
         <Button
-          v-for="button in labelButtonToolbarCenter"
-          :key="button.key"
-          :label="$t(button.key)"
-          text
-          plain
-          class="rounded-md px-3 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring"
-          @click="scrollToSection(button.target)"
-        />
-      </div>
-    </template>
-
-    <template #end>
-      <div class="flex items-center gap-2">
+          unstyled
+          :aria-label="$t('botones.idiomaAria')"
+          :class="[claseAccion, 'min-h-11 cursor-pointer px-4']"
+          @click="toggleLanguage"
+        >
+          <i class="pi pi-language" aria-hidden="true" />
+          {{ $t('botones.idioma') }}
+        </Button>
         <Button
-          v-for="button in labelButtonToolbarEnd"
-          :key="button.id"
-          :icon="iconoBoton(button)"
-          :label="labelBoton(button)"
-          severity="contrast"
-          size="small"
-          class="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium cursor-pointer transition-colors focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed border border-border bg-background text-foreground shadow-sm hover:border-primary hover:bg-accent hover:text-accent-foreground h-8 px-2 sm:px-3 rounded-full font-mono text-xs"
-          @click="button.command && button.command()"
-        ></Button>
+          unstyled
+          :aria-label="temaAria"
+          :class="[claseAccion, 'min-h-11 cursor-pointer px-4']"
+          @click="toggleDarkMode"
+        >
+          <i :class="temaIcono" aria-hidden="true" />
+          {{ temaLabel }}
+        </Button>
       </div>
-    </template>
-  </Toolbar>
+    </Drawer>
+  </div>
 </template>
-
-<style scoped></style>
