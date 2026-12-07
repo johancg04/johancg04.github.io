@@ -71,7 +71,14 @@
       "asunto": "Contact from portfolio",
       "placeholderNombre": "Your name",
       "placeholderCorreo": "user{'@'}gmail.com"
-    }
+    },
+    "redes": "Contact channels",
+    "nuevaPestana": "(opens in a new tab)"
+  },
+  "footer": {
+    "derechos": "All rights reserved.",
+    "redes": "Social links",
+    "nuevaPestana": "(opens in a new tab)"
   },
   "meta": {
     "titulo": "Johan.Dev {'|'} Software Engineering Student",
