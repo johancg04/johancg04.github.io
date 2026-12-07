@@ -57,13 +57,15 @@ describe('MyToolbar', () => {
     montar()
     const boton = botonMenu()
     expect(boton.attributes('aria-expanded')).toBe('false')
-    expect(boton.attributes('aria-controls')).toBe('menu-movil')
+    // Cerrado, el Drawer no está en el DOM: aria-controls no debe apuntar a un id inexistente.
+    expect(boton.attributes('aria-controls')).toBeUndefined()
     expect(dialogo()).toBeNull()
 
     await boton.trigger('click')
     await flushPromises()
 
     expect(boton.attributes('aria-expanded')).toBe('true')
+    expect(boton.attributes('aria-controls')).toBe('menu-movil')
     const menu = dialogo()
     expect(menu).not.toBeNull()
     expect(menu.id).toBe('menu-movil')

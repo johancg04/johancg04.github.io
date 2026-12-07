@@ -7,6 +7,8 @@ import { usePortfolio } from '@/composables/usePortfolio'
 const { t, locale } = useI18n()
 const { perfil } = usePortfolio()
 
+// El Drawer solo existe en el DOM mientras está abierto: aria-controls se pone solo entonces,
+// para no apuntar a un id inexistente.
 const MENU_ID = 'menu-movil'
 
 const secciones = [
@@ -226,7 +228,7 @@ const claseAccion = [
       unstyled
       :aria-label="$t('nav.abrirMenu')"
       :aria-expanded="menuAbierto ? 'true' : 'false'"
-      :aria-controls="MENU_ID"
+      :aria-controls="menuAbierto ? MENU_ID : undefined"
       aria-haspopup="dialog"
       :class="[
         'inline-flex size-11 cursor-pointer items-center justify-center rounded-md text-foreground transition-colors hover:bg-accent md:hidden',

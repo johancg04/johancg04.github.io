@@ -18,10 +18,12 @@ const cardPt = {
     </h2>
     <p class="max-w-2xl text-sm text-muted-foreground">{{ $t('proyectos.enunciado') }}</p>
     <div class="mt-5 grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
+      <!-- Nombre accesible del enlace: título + aviso de pestaña nueva (no todo el texto de la tarjeta) -->
       <a
-        v-for="proyecto in proyectos"
+        v-for="(proyecto, i) in proyectos"
         :key="proyecto.enlace"
         :href="proyecto.enlace"
+        :aria-labelledby="`proyecto-${i}-titulo proyecto-${i}-pestana`"
         target="_blank"
         rel="noopener noreferrer"
         class="block h-full min-w-0 rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
@@ -31,7 +33,7 @@ const cardPt = {
           class="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-card p-5 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:card-glow sm:p-6"
         >
           <template #title>
-            <h3 class="wrap-break-word">{{ proyecto.nombre }}</h3>
+            <h3 :id="`proyecto-${i}-titulo`" class="wrap-break-word">{{ proyecto.nombre }}</h3>
           </template>
           <template #content>
             <p class="mt-2 text-sm wrap-break-word text-muted-foreground">
@@ -49,7 +51,9 @@ const cardPt = {
             >
               {{ $t('proyectos.verRepositorio') }}
               <span class="pi pi-arrow-right text-xs" aria-hidden="true"></span>
-              <span class="sr-only">{{ $t('proyectos.nuevaPestana') }}</span>
+              <span :id="`proyecto-${i}-pestana`" class="sr-only">
+                {{ $t('proyectos.nuevaPestana') }}
+              </span>
             </div>
           </template>
         </Card>

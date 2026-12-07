@@ -113,9 +113,11 @@ async function verMenos() {
     </div>
 
     <ul ref="grilla" class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-      <li v-for="certification in visibles" :key="certification.enlace" class="min-w-0">
+      <!-- Nombre accesible del enlace: título + aviso de pestaña nueva (no todo el texto de la tarjeta) -->
+      <li v-for="(certification, i) in visibles" :key="certification.enlace" class="min-w-0">
         <a
           :href="certification.enlace"
+          :aria-labelledby="`certificado-${i}-titulo certificado-${i}-pestana`"
           target="_blank"
           rel="noopener noreferrer"
           class="block h-full rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
@@ -125,7 +127,10 @@ async function verMenos() {
             class="group flex h-full flex-col rounded-xl border border-border bg-card p-5 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary hover:card-glow sm:p-6"
           >
             <template #title>
-              <h3 class="text-lg leading-snug font-semibold break-words">
+              <h3
+                :id="`certificado-${i}-titulo`"
+                class="text-lg leading-snug font-semibold break-words"
+              >
                 {{ certification.nombre }}
               </h3>
             </template>
@@ -141,7 +146,9 @@ async function verMenos() {
               <div class="mt-3 inline-flex items-center gap-1.5 text-xs text-primary">
                 <span class="font-mono">{{ $t('cursos.verCertificado') }}</span>
                 <span class="pi pi-arrow-right text-xs" aria-hidden="true"></span>
-                <span class="sr-only">{{ $t('cursos.nuevaPestana') }}</span>
+                <span :id="`certificado-${i}-pestana`" class="sr-only">
+                  {{ $t('cursos.nuevaPestana') }}
+                </span>
               </div>
             </template>
           </Card>

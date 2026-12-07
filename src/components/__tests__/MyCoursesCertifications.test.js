@@ -110,6 +110,16 @@ describe('MyCoursesCertifications', () => {
     expect(h2.attributes('tabindex')).toBe('-1')
   })
 
+  it('el nombre accesible de cada tarjeta es su título y el aviso de pestaña nueva', () => {
+    montar()
+
+    for (const tarjeta of tarjetas()) {
+      const ids = tarjeta.attributes('aria-labelledby').split(' ')
+      const nombre = ids.map((id) => document.getElementById(id)?.textContent.trim()).join(' ')
+      expect(nombre).toBe(`${tarjeta.find('h3').text()} ${t('cursos.nuevaPestana')}`)
+    }
+  })
+
   it('cambiar de filtro reinicia el límite', async () => {
     montar()
     await filtro(t('cursos.todas')).trigger('click')
