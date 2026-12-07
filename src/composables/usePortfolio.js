@@ -13,6 +13,7 @@ export function usePortfolio() {
   const perfil = computed(() => ({
     nombre: portfolio.perfil.nombre,
     correo: portfolio.perfil.correo,
+    cv: portfolio.perfil.cv ?? '',
     ubicacion: pick(portfolio.perfil.ubicacion, lang()),
     habilidades: (portfolio.perfil.habilidades ?? []).map((h) => pick(h, lang())),
   }))

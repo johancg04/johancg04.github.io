@@ -9,6 +9,7 @@ const fixture = vi.hoisted(() => ({
   perfil: {
     nombre: 'Persona de Prueba',
     correo: 'prueba@example.com',
+    cv: 'https://example.com/cv.pdf',
     ubicacion: { es: 'Ciudad (ES)', en: 'City (EN)' },
     habilidades: ['Python', { es: 'Algoritmos', en: 'Algorithms' }],
   },
@@ -117,6 +118,7 @@ describe('usePortfolio', () => {
 
     expect(portfolio.perfil.value.nombre).toBe('Persona de Prueba')
     expect(portfolio.perfil.value.correo).toBe('prueba@example.com')
+    expect(portfolio.perfil.value.cv).toBe('https://example.com/cv.pdf')
     expect(portfolio.proyectos.value[2].descripcion).toBe('Texto no bilingüe')
     expect(portfolio.proyectos.value[0]).toMatchObject({
       nombre: 'Proyecto A',
