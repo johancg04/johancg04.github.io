@@ -10,7 +10,7 @@
  * Primario esmeralda: emerald-700 en claro y emerald-400 en oscuro (contraste AA).
  */
 :root {
-  --header-h: 4.5rem;
+  --header-h: 4rem; /* alto real de la cabecera: 56 px en móvil, 64 px en escritorio */
 
   --background: #ffffff;
   --foreground: #0f172a; /* slate-900 */
