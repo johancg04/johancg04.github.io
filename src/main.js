@@ -3,7 +3,6 @@ import App from './App.vue'
 import PrimeVue from 'primevue/config'
 import { definePreset } from '@primeuix/themes'
 import Lara from '@primeuix/themes/lara'
-import Toolbar from 'primevue/toolbar'
 import Button from 'primevue/button'
 import { i18n } from './i18n'
 
@@ -41,7 +40,6 @@ app.use(PrimeVue, {
 })
 app.use(i18n)
 app.component('Button', Button)
-app.component('Toolbar', Toolbar)
 app.component('Card', Card)
 app.component('Chip', Chip)
 app.component('Textarea', Textarea)
