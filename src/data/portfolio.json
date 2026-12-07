@@ -100,12 +100,198 @@
   "certificaciones": [
     {
       "nombre": {
-        "es": "Python - Fundamentos de Programación",
-        "en": "Python - Programming Fundamentals"
+        "es": "Generative AI Fundamentals (especialización)",
+        "en": "Generative AI Fundamentals (Specialization)"
+      },
+      "institucion": "IBM - Coursera",
+      "enlace": "https://drive.google.com/file/d/136kLwksRJUt5VpMwwnqKNIknc0YNKCAU/view?usp=sharing",
+      "anio": 2026,
+      "destacado": true
+    },
+    {
+      "nombre": {
+        "es": "Generative AI: Introduction and Applications",
+        "en": "Generative AI: Introduction and Applications"
+      },
+      "institucion": "IBM - Coursera",
+      "enlace": "https://drive.google.com/file/d/10b7KvHZZ_bQ1LjcbQfNUxy48baQHqV1n/view?usp=sharing",
+      "anio": 2026
+    },
+    {
+      "nombre": {
+        "es": "Generative AI: Prompt Engineering Basics",
+        "en": "Generative AI: Prompt Engineering Basics"
+      },
+      "institucion": "IBM - Coursera",
+      "enlace": "https://drive.google.com/file/d/1NQDBaxMjcVgMVbr0_oJ1V42bnrJy38S3/view?usp=sharing",
+      "anio": 2026
+    },
+    {
+      "nombre": {
+        "es": "Generative AI: Foundation Models and Platforms",
+        "en": "Generative AI: Foundation Models and Platforms"
+      },
+      "institucion": "IBM - Coursera",
+      "enlace": "https://drive.google.com/file/d/1CkVKMxO9NiLwWD0VFBdJIZbydjTHUrQ2/view?usp=sharing",
+      "anio": 2026
+    },
+    {
+      "nombre": {
+        "es": "Generative AI: Impact, Considerations, and Ethical Issues",
+        "en": "Generative AI: Impact, Considerations, and Ethical Issues"
+      },
+      "institucion": "IBM - Coursera",
+      "enlace": "https://drive.google.com/file/d/116UXzba1g6xbq8xkqG_0RzTreK6abDsH/view?usp=sharing",
+      "anio": 2026
+    },
+    {
+      "nombre": {
+        "es": "Generative AI: Business Transformation and Career Growth",
+        "en": "Generative AI: Business Transformation and Career Growth"
+      },
+      "institucion": "IBM - Coursera",
+      "enlace": "https://drive.google.com/file/d/1_vxiFxM1rnUYWVHnVbqHsYpbEgmw0GYp/view?usp=sharing",
+      "anio": 2026
+    },
+    {
+      "nombre": {
+        "es": "Fundamentos de Docker: crea y despliega aplicaciones",
+        "en": "Docker Fundamentals: Build and Deploy Applications"
       },
       "institucion": "Universidad Nacional de Ingeniería",
-      "enlace": "https://drive.google.com/file/d/15eNXdiS7vP4vg1OZBxFegkiiXsaxlm2W/view?usp=sharing",
-      "anio": 2023
+      "enlace": "https://drive.google.com/file/d/1c1JMMowSdoh7URrFybL_2NtadjL6yu-R/view?usp=sharing",
+      "anio": 2026,
+      "destacado": true
+    },
+    {
+      "nombre": {
+        "es": "Fundamentos de Linux",
+        "en": "Linux Fundamentals"
+      },
+      "institucion": "Universidad Nacional de Ingeniería",
+      "enlace": "https://drive.google.com/file/d/10reQDl4bzZ6viVmhe1J2FKuj-tP1CQ1h/view?usp=sharing",
+      "anio": 2026,
+      "destacado": true
+    },
+    {
+      "nombre": {
+        "es": "The Structured Query Language (SQL)",
+        "en": "The Structured Query Language (SQL)"
+      },
+      "institucion": "University of Colorado Boulder - Coursera",
+      "enlace": "https://drive.google.com/file/d/1Jr44xLYSAhd4i1LPk1ohxNHAEgvvZGr9/view?usp=sharing",
+      "anio": 2026,
+      "destacado": true
+    },
+    {
+      "nombre": {
+        "es": "Relational Database Design",
+        "en": "Relational Database Design"
+      },
+      "institucion": "University of Colorado Boulder - Coursera",
+      "enlace": "https://drive.google.com/file/d/1yx9rVPG95S47-HJXPLXngh9AFr-gJNXU/view?usp=sharing",
+      "anio": 2026
+    },
+    {
+      "nombre": {
+        "es": "Advanced Topics and Future Trends in Database Technologies",
+        "en": "Advanced Topics and Future Trends in Database Technologies"
+      },
+      "institucion": "University of Colorado Boulder - Coursera",
+      "enlace": "https://drive.google.com/file/d/1IVvBADlxL6hXVpkG5IRR8d9Qjtl51muM/view?usp=sharing",
+      "anio": 2026
+    },
+    {
+      "nombre": {
+        "es": "Excel Skills for Business: Essentials",
+        "en": "Excel Skills for Business: Essentials"
+      },
+      "institucion": "Macquarie University - Coursera",
+      "enlace": "https://drive.google.com/file/d/16fqevkasyMxZ6YjUdiPmEIjGQ_v3LlZG/view?usp=sharing",
+      "anio": 2026
+    },
+    {
+      "nombre": {
+        "es": "Excel Skills for Business: Intermediate I",
+        "en": "Excel Skills for Business: Intermediate I"
+      },
+      "institucion": "Macquarie University - Coursera",
+      "enlace": "https://drive.google.com/file/d/1d7tGJlB7kNZP1aBsc6b9mneKTcXO0k0-/view?usp=sharing",
+      "anio": 2026
+    },
+    {
+      "nombre": {
+        "es": "Python for Everybody (especialización)",
+        "en": "Python for Everybody (Specialization)"
+      },
+      "institucion": "University of Michigan - Coursera",
+      "enlace": "https://drive.google.com/file/d/1vVXGbmVDwdwFRLM4Yz0dSmBXi0FRrWqt/view?usp=sharing",
+      "anio": 2025,
+      "destacado": true
+    },
+    {
+      "nombre": {
+        "es": "Programming for Everybody (Getting Started with Python)",
+        "en": "Programming for Everybody (Getting Started with Python)"
+      },
+      "institucion": "University of Michigan - Coursera",
+      "enlace": "https://drive.google.com/file/d/1K8zAxV8ZgzqGbcZgZyl_rx9uDJPKMd-D/view?usp=sharing",
+      "anio": 2025
+    },
+    {
+      "nombre": {
+        "es": "Python Data Structures",
+        "en": "Python Data Structures"
+      },
+      "institucion": "University of Michigan - Coursera",
+      "enlace": "https://drive.google.com/file/d/1H7ySGWjgpKchtXJar_BwXRrqJIibN1Mg/view?usp=sharing",
+      "anio": 2025
+    },
+    {
+      "nombre": {
+        "es": "Using Python to Access Web Data",
+        "en": "Using Python to Access Web Data"
+      },
+      "institucion": "University of Michigan - Coursera",
+      "enlace": "https://drive.google.com/file/d/1tijWKpXZp18jpP6h4nxqzquncBeBgXpZ/view?usp=sharing",
+      "anio": 2025
+    },
+    {
+      "nombre": {
+        "es": "Using Databases with Python",
+        "en": "Using Databases with Python"
+      },
+      "institucion": "University of Michigan - Coursera",
+      "enlace": "https://drive.google.com/file/d/1wlRTqYV3HlGrFZZiZnwxpDKRORO2QMqY/view?usp=sharing",
+      "anio": 2025
+    },
+    {
+      "nombre": {
+        "es": "Capstone: Retrieving, Processing, and Visualizing Data with Python",
+        "en": "Capstone: Retrieving, Processing, and Visualizing Data with Python"
+      },
+      "institucion": "University of Michigan - Coursera",
+      "enlace": "https://drive.google.com/file/d/1VgqzBudYst-_2wYfbldbca8F7sL3-gzB/view?usp=sharing",
+      "anio": 2025
+    },
+    {
+      "nombre": {
+        "es": "Scrum Fundamentals Certified",
+        "en": "Scrum Fundamentals Certified"
+      },
+      "institucion": "SCRUMstudy",
+      "enlace": "https://drive.google.com/file/d/1MauSOcvRk8rBeuS09PNPKsM9l6E3nLIS/view?usp=sharing",
+      "anio": 2025,
+      "destacado": true
+    },
+    {
+      "nombre": {
+        "es": "Web Scraping con Python",
+        "en": "Web Scraping with Python"
+      },
+      "institucion": "Pontificia Universidad Católica del Perú",
+      "enlace": "https://drive.google.com/file/d/1e-c1VCjp_Un5CVM-OTIfuc0Z1FtqDBHE/view?usp=sharing",
+      "anio": 2025
     },
     {
       "nombre": {
@@ -123,6 +309,15 @@
       },
       "institucion": "Universidad Nacional de Ingeniería",
       "enlace": "https://drive.google.com/file/d/1C4rd3sCCF8ULIT0bdXBLE1XzVH4Ksf9-/view?usp=sharing",
+      "anio": 2025
+    },
+    {
+      "nombre": {
+        "es": "Fundamentos de programación orientada a objetos",
+        "en": "Object-Oriented Programming Fundamentals"
+      },
+      "institucion": "Universidad Nacional de Ingeniería",
+      "enlace": "https://drive.google.com/drive/u/0/folders/1fgYnsugjmoxAHVYdsEF6ZXSZm0V9M6RP",
       "anio": 2025
     },
     {
@@ -145,39 +340,21 @@
     },
     {
       "nombre": {
+        "es": "Python - Fundamentos de Programación",
+        "en": "Python - Programming Fundamentals"
+      },
+      "institucion": "Universidad Nacional de Ingeniería",
+      "enlace": "https://drive.google.com/file/d/15eNXdiS7vP4vg1OZBxFegkiiXsaxlm2W/view?usp=sharing",
+      "anio": 2023
+    },
+    {
+      "nombre": {
         "es": "Desarrollo Web con Python",
         "en": "Web Development with Python"
       },
       "institucion": "Pontificia Universidad Católica del Perú",
       "enlace": "https://drive.google.com/file/d/1mYDyqWqCBN1cfIjxiWycfbNPC_qjays5/view?usp=sharing",
       "anio": 2023
-    },
-    {
-      "nombre": {
-        "es": "Web Scraping con Python",
-        "en": "Web Scraping with Python"
-      },
-      "institucion": "Pontificia Universidad Católica del Perú",
-      "enlace": "https://drive.google.com/file/d/1e-c1VCjp_Un5CVM-OTIfuc0Z1FtqDBHE/view?usp=sharing",
-      "anio": 2025
-    },
-    {
-      "nombre": {
-        "es": "Fundamentos de programación orientada a objetos",
-        "en": "Object-Oriented Programming Fundamentals"
-      },
-      "institucion": "Universidad Nacional de Ingeniería",
-      "enlace": "https://drive.google.com/drive/u/0/folders/1fgYnsugjmoxAHVYdsEF6ZXSZm0V9M6RP",
-      "anio": 2025
-    },
-    {
-      "nombre": {
-        "es": "Programming for Everybody (Getting Started with Python)",
-        "en": "Programming for Everybody (Getting Started with Python)"
-      },
-      "institucion": "University of Michigan - Coursera",
-      "enlace": "https://drive.google.com/file/d/1K8zAxV8ZgzqGbcZgZyl_rx9uDJPKMd-D/view?usp=sharing",
-      "anio": 2025
     }
   ],
   "redes": [
