@@ -2,6 +2,12 @@
 import { usePortfolio } from '@/composables/usePortfolio'
 
 const { proyectos } = usePortfolio()
+
+// El cuerpo de la tarjeta crece para que el pie quede abajo y las alturas coincidan por fila.
+const cardPt = {
+  body: { class: 'flex flex-1 flex-col' },
+  content: { class: 'flex-1' },
+}
 </script>
 
 <template>
@@ -10,36 +16,38 @@ const { proyectos } = usePortfolio()
       {{ $t('proyectos.titulo') }}
     </h2>
     <p class="max-w-2xl text-sm text-muted-foreground">{{ $t('proyectos.enunciado') }}</p>
-    <div class="flex flex-wrap justify-center gap-7 mt-5">
+    <div class="mt-5 grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
       <a
         v-for="proyecto in proyectos"
         :key="proyecto.enlace"
         :href="proyecto.enlace"
         target="_blank"
         rel="noopener noreferrer"
-        class="w-full max-w-[25rem] rounded-xl focus-visible:ring-2 focus-visible:ring-ring"
+        class="block h-full min-w-0 rounded-xl focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
       >
         <Card
-          class="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-card p-5 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:card-glow"
+          :pt="cardPt"
+          class="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-card p-4 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:card-glow sm:p-5"
         >
-          <template #title>{{ proyecto.nombre }}</template>
+          <template #title>
+            <span class="wrap-break-word">{{ proyecto.nombre }}</span>
+          </template>
           <template #content>
-            <p class="mt-2 text-sm text-muted-foreground">
+            <p class="mt-2 text-sm wrap-break-word text-muted-foreground">
               {{ proyecto.descripcion }}
             </p>
           </template>
           <template #footer>
-            <div class="grid grid-cols-3 gap-2 mt-3">
-              <Chip
-                v-for="tecnologia in proyecto.tecnologias"
-                :key="tecnologia"
-                class="px-2.5 py-0.5 justify-center font-normal text-[11px]"
-                :label="tecnologia"
-              />
-            </div>
-            <div class="mt-4 text-xs text-primary">
-              <span class="font-mono">{{ $t('proyectos.verRepositorio') }}</span>
-              <span class="ml-1">-></span>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              <li v-for="tecnologia in proyecto.tecnologias" :key="tecnologia">
+                <Chip class="px-2.5 py-0.5 text-[11px] font-normal" :label="tecnologia" />
+              </li>
+            </ul>
+            <div
+              class="mt-4 inline-flex items-center gap-1.5 font-mono text-sm text-primary group-hover:underline"
+            >
+              {{ $t('proyectos.verRepositorio') }}
+              <span class="pi pi-arrow-right text-xs" aria-hidden="true"></span>
             </div>
           </template>
         </Card>
@@ -47,5 +55,3 @@ const { proyectos } = usePortfolio()
     </div>
   </section>
 </template>
-
-<style scoped></style>

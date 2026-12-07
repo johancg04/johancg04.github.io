@@ -12,6 +12,7 @@
   },
   "presentacion": {
     "etiqueta": "SOFTWARE ENGINEERING STUDENT",
+    "bannerAlt": "Johan coding at his desk",
     "descripcion": "Software Engineering student at UPC (sixth term) and Artificial Intelligence intern in the R&D area at Liderman. I build full-stack web applications with JavaScript, TypeScript, Vue, Angular, Python, and Fastify, along with PostgreSQL, MongoDB, and Docker, and I apply generative AI to improve software quality and security. I stand out for my ability to learn and for teamwork. You can contact me at {correo}.",
     "botonesPresentation": {
       "descargarCV": "Download CV",
@@ -22,7 +23,8 @@
       "certificaciones": "Certifications",
       "instituciones": "Institutions",
       "ultimoAnio": "Latest year",
-      "universidadDetail": "University"
+      "universidadDetail": "University",
+      "universidadValor": "UPC"
     }
   },
   "proyectos": {

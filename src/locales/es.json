@@ -12,6 +12,7 @@
   },
   "presentacion": {
     "etiqueta": "ESTUDIANTE DE INGENIERÍA DE SOFTWARE",
+    "bannerAlt": "Johan programando en su escritorio",
     "descripcion": "Estudiante de Ingeniería de Software en la UPC (sexto ciclo) y practicante de Inteligencia Artificial en el área de I+D de Liderman. Desarrollo aplicaciones web full stack con JavaScript, TypeScript, Vue, Angular, Python y Fastify, junto con PostgreSQL, MongoDB y Docker, y aplico IA generativa para mejorar la calidad y la seguridad del software. Destaco por mi capacidad de aprendizaje y el trabajo en equipo. Puedes contactarme en {correo}.",
     "botonesPresentation": {
       "descargarCV": "Descargar CV",
@@ -22,7 +23,8 @@
       "certificaciones": "Certificaciones",
       "instituciones": "Instituciones",
       "ultimoAnio": "Último año",
-      "universidadDetail": "Universidad"
+      "universidadDetail": "Universidad",
+      "universidadValor": "UPC"
     }
   },
   "proyectos": {
