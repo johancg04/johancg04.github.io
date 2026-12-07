@@ -192,6 +192,15 @@ El botón de idioma alterna entre `es` y `en` y guarda la elección en `localSto
 
 > 💡 En los mensajes de vue-i18n los caracteres `@` y `|` son sintaxis (mensajes enlazados y plurales). Para mostrarlos literalmente escríbelos como `{'@'}` y `{'|'}` (por ejemplo `usuario{'@'}gmail.com`). La prueba de integridad de `pnpm test` detecta si alguno queda sin escapar.
 
+### Despliegue en GitHub Pages
+
+El sitio se publica en **https://johancg04.github.io/** con el workflow `.github/workflows/deploy.yml`:
+
+- En cada push a `main` ejecuta `pnpm lint`, `pnpm format:check` y `pnpm test`, construye con `VITE_SITE_URL=https://johancg04.github.io` y publica `dist/`. Si una verificación falla, no se publica.
+- En los pull requests solo verifica y construye (no publica).
+- `VITE_FORMSPREE_ENDPOINT` se toma de la variable del repositorio del mismo nombre (_Settings → Secrets and variables → Actions → Variables_); si no existe, el formulario usa `mailto:`.
+- También se puede lanzar a mano desde la pestaña _Actions_ (_Run workflow_).
+
 ### Pruebas
 
 `pnpm test` ejecuta Vitest (jsdom) sobre `src/**/__tests__/**/*.test.js`: comprueba que `es.json` y `en.json` tienen las mismas claves y que todas compilan y se traducen sin errores, la resolución bilingüe de `usePortfolio`, la sincronización de metas de `useSeo` y los estados del formulario de contacto (envío a Formspree, error, honeypot y `mailto:`).
@@ -385,6 +394,15 @@ What `MyContactForm.vue` sends:
 The language button toggles between `es` and `en` and saves the choice to `localStorage` (key `locale`).
 
 > 💡 In vue-i18n messages the `@` and `|` characters are syntax (linked messages and plurals). To display them literally, write them as `{'@'}` and `{'|'}` (e.g. `user{'@'}gmail.com`). The integrity test in `pnpm test` catches any left unescaped.
+
+### Deployment to GitHub Pages
+
+The site is published at **https://johancg04.github.io/** by the `.github/workflows/deploy.yml` workflow:
+
+- On every push to `main` it runs `pnpm lint`, `pnpm format:check` and `pnpm test`, builds with `VITE_SITE_URL=https://johancg04.github.io` and publishes `dist/`. If a check fails, nothing is published.
+- On pull requests it only checks and builds (no publishing).
+- `VITE_FORMSPREE_ENDPOINT` comes from the repository variable of the same name (_Settings → Secrets and variables → Actions → Variables_); if it is not set, the form uses `mailto:`.
+- It can also be run manually from the _Actions_ tab (_Run workflow_).
 
 ### Tests
 
