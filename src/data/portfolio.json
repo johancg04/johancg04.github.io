@@ -105,7 +105,8 @@
       },
       "institucion": "IBM - Coursera",
       "enlace": "https://drive.google.com/file/d/136kLwksRJUt5VpMwwnqKNIknc0YNKCAU/view?usp=sharing",
-      "anio": 2026
+      "anio": 2026,
+      "destacado": true
     },
     {
       "nombre": {
@@ -159,7 +160,8 @@
       },
       "institucion": "Universidad Nacional de Ingeniería",
       "enlace": "https://drive.google.com/file/d/1c1JMMowSdoh7URrFybL_2NtadjL6yu-R/view?usp=sharing",
-      "anio": 2026
+      "anio": 2026,
+      "destacado": true
     },
     {
       "nombre": {
@@ -168,7 +170,8 @@
       },
       "institucion": "Universidad Nacional de Ingeniería",
       "enlace": "https://drive.google.com/file/d/10reQDl4bzZ6viVmhe1J2FKuj-tP1CQ1h/view?usp=sharing",
-      "anio": 2026
+      "anio": 2026,
+      "destacado": true
     },
     {
       "nombre": {
@@ -177,7 +180,8 @@
       },
       "institucion": "University of Colorado Boulder - Coursera",
       "enlace": "https://drive.google.com/file/d/1Jr44xLYSAhd4i1LPk1ohxNHAEgvvZGr9/view?usp=sharing",
-      "anio": 2026
+      "anio": 2026,
+      "destacado": true
     },
     {
       "nombre": {
@@ -222,7 +226,8 @@
       },
       "institucion": "University of Michigan - Coursera",
       "enlace": "https://drive.google.com/file/d/1vVXGbmVDwdwFRLM4Yz0dSmBXi0FRrWqt/view?usp=sharing",
-      "anio": 2025
+      "anio": 2025,
+      "destacado": true
     },
     {
       "nombre": {
@@ -276,7 +281,8 @@
       },
       "institucion": "SCRUMstudy",
       "enlace": "https://drive.google.com/file/d/1MauSOcvRk8rBeuS09PNPKsM9l6E3nLIS/view?usp=sharing",
-      "anio": 2025
+      "anio": 2025,
+      "destacado": true
     },
     {
       "nombre": {

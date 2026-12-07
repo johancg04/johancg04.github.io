@@ -35,6 +35,7 @@
   },
   "cursos": {
     "titulo": "Cursos y Certificaciones",
+    "destacados": "Destacados",
     "todas": "Todas",
     "verCertificado": "Ver certificado"
   },
