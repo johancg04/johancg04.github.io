@@ -44,6 +44,17 @@ const t = (clave) => i18n.global.t(clave)
 const botonMenu = () => wrapper.find(`button[aria-label="${t('nav.abrirMenu')}"]`)
 const dialogo = () => document.body.querySelector('[role="dialog"]')
 
+// matchMedia no existe en jsdom: solo se simula la consulta del tema del sistema.
+function simularSistema() {
+  const oyentes = new Set()
+  vi.stubGlobal('matchMedia', (consulta) => ({
+    matches: false,
+    addEventListener: (_, fn) => consulta.includes('prefers-color-scheme') && oyentes.add(fn),
+    removeEventListener: (_, fn) => oyentes.delete(fn),
+  }))
+  return { cambiar: (oscuro) => oyentes.forEach((fn) => fn({ matches: oscuro })) }
+}
+
 afterEach(() => {
   wrapper?.unmount()
   document.body.innerHTML = ''
@@ -153,5 +164,34 @@ describe('MyToolbar', () => {
     await wrapper.find(`button[aria-label="${t('botones.idiomaAria')}"]`).trigger('click')
     expect(i18n.global.locale.value).toBe('en')
     expect(localStorage.getItem('locale')).toBe('en')
+  })
+
+  it('refleja el tema que ya tiene <html> al montar', async () => {
+    document.documentElement.classList.add('dark')
+    montar()
+    await flushPromises()
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+    expect(wrapper.find(`button[aria-label="${t('botones.temaClaroAria')}"]`).exists()).toBe(true)
+    expect(localStorage.getItem('darkMode')).toBeNull()
+  })
+
+  it('sin preferencia guardada, sigue los cambios de tema del sistema', async () => {
+    const sistema = simularSistema()
+    montar()
+
+    sistema.cambiar(true)
+    await flushPromises()
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+    expect(wrapper.find(`button[aria-label="${t('botones.temaClaroAria')}"]`).exists()).toBe(true)
+    expect(localStorage.getItem('darkMode')).toBeNull()
+  })
+
+  it('con preferencia guardada, ignora los cambios de tema del sistema', () => {
+    const sistema = simularSistema()
+    localStorage.setItem('darkMode', '0')
+    montar()
+
+    sistema.cambiar(true)
+    expect(document.documentElement.classList.contains('dark')).toBe(false)
   })
 })

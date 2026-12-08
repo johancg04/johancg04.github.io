@@ -26,7 +26,8 @@ function toggleLanguage() {
   localStorage.setItem('locale', locale.value)
 }
 
-// Tema: clase "dark" en <html> y preferencia en localStorage ('darkMode').
+// Tema: clase "dark" en <html> y preferencia en localStorage ('darkMode'). El tema inicial lo
+// aplica el script de index.html antes de que monte Vue.
 const isDarkMode = ref(false)
 
 function applyTheme(dark) {
@@ -100,6 +101,14 @@ function alCambiarAncho(e) {
   if (e.matches) cerrarMenu()
 }
 
+// Sin preferencia guardada, el tema sigue los cambios del sistema.
+let mqOscuro = null
+function alCambiarSistema(e) {
+  if (localStorage.getItem('darkMode') !== null) return
+  isDarkMode.value = e.matches
+  applyTheme(e.matches)
+}
+
 // Sección activa: la última (en orden) que cruza la franja superior de la ventana (bajo la
 // cabecera y hasta el 35 % del alto). Así, al llegar a una sección, el final de la anterior que
 // aún asoma arriba no la sigue marcando.
@@ -126,8 +135,9 @@ function observarSecciones() {
 }
 
 onMounted(() => {
-  isDarkMode.value = localStorage.getItem('darkMode') === '1'
-  applyTheme(isDarkMode.value)
+  isDarkMode.value = document.documentElement.classList.contains('dark')
+  mqOscuro = window.matchMedia?.('(prefers-color-scheme: dark)') ?? null
+  mqOscuro?.addEventListener('change', alCambiarSistema)
 
   observarSecciones()
 
@@ -139,6 +149,7 @@ onBeforeUnmount(() => {
   observer?.disconnect()
   observer = null
   mqEscritorio?.removeEventListener('change', alCambiarAncho)
+  mqOscuro?.removeEventListener('change', alCambiarSistema)
 })
 
 const claseFoco =
