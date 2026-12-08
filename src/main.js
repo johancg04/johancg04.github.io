@@ -1,29 +1,15 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import PrimeVue from 'primevue/config'
-import { definePreset } from '@primeuix/themes'
-import Lara from '@primeuix/themes/lara'
 import Button from 'primevue/button'
 import { i18n } from './i18n'
+import { LaraEsmeralda } from './theme'
 
 import 'primeicons/primeicons.css'
 import './style.css'
 import Card from 'primevue/card'
 import Chip from 'primevue/chip'
 import Textarea from 'primevue/textarea'
-
-// Lara con un primario esmeralda más oscuro en claro (emerald-700) para cumplir contraste AA;
-// en oscuro emerald-400 con texto zinc-950. Coincide con los tokens de style.css.
-const LaraEsmeralda = definePreset(Lara, {
-  semantic: {
-    primary: {
-      color: 'light-dark({primary.700}, {primary.400})',
-      contrastColor: 'light-dark(#ffffff, {zinc.950})',
-      hoverColor: 'light-dark({primary.800}, {primary.300})',
-      activeColor: 'light-dark({primary.900}, {primary.200})',
-    },
-  },
-})
 
 const app = createApp(App)
 
