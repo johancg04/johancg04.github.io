@@ -4,6 +4,23 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/johan-dev-logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Tema inicial antes del primer pintado: la preferencia guardada ('darkMode') manda; sin
+         ella, la del sistema. MyToolbar lee la clase "dark" que quede en <html>. -->
+    <script>
+      ;(function () {
+        var guardado = null
+        try {
+          guardado = localStorage.getItem('darkMode')
+        } catch {
+          // Almacenamiento bloqueado: se sigue al sistema.
+        }
+        var oscuro =
+          guardado === null
+            ? !!window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+            : guardado === '1'
+        document.documentElement.classList.toggle('dark', oscuro)
+      })()
+    </script>
     <meta name="theme-color" content="#22c55e" />
     <meta name="author" content="Johan Alexis Contreras Granados" />
     <meta name="robots" content="index, follow" />
