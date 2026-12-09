@@ -31,6 +31,15 @@
   },
   "proyectos": [
     {
+      "nombre": "Pict-Portal",
+      "descripcion": {
+        "es": "Pictionary multijugador en tiempo real donde una IA es un jugador más: adivina los trazos y dibuja en su turno. Incluye salas con código, chat, reacciones y un podio final. Proyecto en equipo para The Realtime Hackathon.",
+        "en": "Realtime multiplayer Pictionary where an AI plays as another player: it guesses the strokes and draws on its turn. It includes rooms with a code, chat, reactions and a final podium. Team project for The Realtime Hackathon."
+      },
+      "tecnologias": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Gemini"],
+      "enlace": "https://github.com/johancg04/pict-portal"
+    },
+    {
       "nombre": "SpotGo",
       "descripcion": {
         "es": "SpotGo es una solución diseñada para optimizar la gestión de estacionamientos con alta demanda mediante la organización eficiente de los espacios según el tipo de usuario, reduciendo el tiempo que los conductores emplean en encontrar un lugar disponible y mejorando tanto la experiencia de los usuarios como la eficiencia del personal administrativo.",
@@ -38,6 +47,24 @@
       },
       "tecnologias": ["Java", "Spring Boot", "Angular", "TypeScript", "PostgreSQL"],
       "enlace": "https://github.com/axiora-upc"
+    },
+    {
+      "nombre": "envios-api",
+      "descripcion": {
+        "es": "API en Python que simula servicios de encomiendas: clientes, usuarios, envíos y su seguimiento, con almacenes y rutas entre departamentos del Perú. Organizada en controladores, servicios y repositorios sobre PostgreSQL.",
+        "en": "Python API that simulates parcel delivery services: customers, users, shipments and their tracking, with warehouses and routes between departments of Peru. Organized into controllers, services and repositories on PostgreSQL."
+      },
+      "tecnologias": ["Python", "FastAPI", "PostgreSQL"],
+      "enlace": "https://github.com/johancg04/envios-api"
+    },
+    {
+      "nombre": "IATA Flight Monitoring",
+      "descripcion": {
+        "es": "Aplicación en Angular para monitorear vuelos internacionales: registra vuelos obtenidos de la API pública de AviationStack y los muestra en tarjetas. Interfaz en inglés y español. Proyecto de examen parcial en la UPC.",
+        "en": "Angular application to monitor international flights: it registers flights retrieved from the public AviationStack API and shows them as cards. English and Spanish interface. Partial exam project at UPC."
+      },
+      "tecnologias": ["Angular", "TypeScript", "Angular Material", "ngx-translate"],
+      "enlace": "https://github.com/johancg04/iatam-open-source"
     },
     {
       "nombre": {
