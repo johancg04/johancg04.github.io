@@ -11,6 +11,17 @@ updates:
     groups:
       menores-y-parches:
         update-types: [minor, patch]
+    # Las versiones mayores de Prime cambian de licencia (MIT → PrimeUI, con clave): no se
+    # proponen solas.
+    ignore:
+      - dependency-name: primevue
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@primevue/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@primeuix/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: primeicons
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
